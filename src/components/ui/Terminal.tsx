@@ -128,11 +128,11 @@ export default function Terminal() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.8 }}
-      className="w-full max-w-xl rounded-xl border border-[#2a2a3a] bg-[#0d0d14] shadow-2xl shadow-black/50 overflow-hidden font-mono text-sm"
+      className="w-full rounded-xl border border-[#1e1e30] bg-[#101018] shadow-2xl overflow-hidden font-mono text-sm"
       onClick={() => inputRef.current?.focus()}
     >
       {/* Title bar */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-[#2a2a3a] bg-[#111120]">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-[#1e1e30] bg-[#151522]">
         <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
         <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
         <span className="w-3 h-3 rounded-full bg-[#28c840]" />
