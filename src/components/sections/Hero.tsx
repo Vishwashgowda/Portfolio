@@ -25,66 +25,68 @@ export default function Hero() {
           {/* LEFT */}
           <div className="flex flex-col gap-5">
 
-            {/* Greeting with highlighted name */}
-            <motion.div
+            {/* Greeting */}
+            <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
               className="flex items-center gap-2 text-sm font-mono text-[#7a798e]"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block shrink-0" />
-              <span>
-                Hello, I&apos;m{" "}
-                <span className="text-[#a89af9] font-semibold">Vishwas H Gowda</span>
-                {" "}👋
-              </span>
-            </motion.div>
+              Hello, I&apos;m{" "}
+              <span className="text-[#a89af9] font-semibold">Vishwas H Gowda</span>
+              {" "}👋
+            </motion.p>
 
-            {/* Highlighted tagline */}
-            <motion.div
+            {/* BIG headline — the identity */}
+            <div className="flex flex-col gap-0.5">
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] text-[#e8e7f0]"
+              >
+                Intelligence
+              </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]"
+                style={{
+                  background: "linear-gradient(120deg, #a89af9 0%, #7c6af7 50%, #c4b8ff 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Engineer
+              </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.20, ease: [0.22, 1, 0.36, 1] }}
+                className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] text-[#e8e7f0]"
+              >
+                in the Making.
+              </motion.h1>
+            </div>
+
+            {/* Smaller supporting line */}
+            <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.07 }}
+              transition={{ duration: 0.45, delay: 0.28 }}
+              className="text-[#3a3a52] text-sm font-mono"
             >
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#7c6af7]/40 bg-[#7c6af7]/10 text-[#a89af9] text-xs font-mono tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7c6af7] animate-pulse shrink-0" />
-                Intelligence Engineer in the Making
-              </span>
-            </motion.div>
-
-            {/* Main headline */}
-            <div className="flex flex-col gap-1">
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.13 }}
-                className="text-[#e8e7f0] text-4xl md:text-[2.75rem] font-bold tracking-tight leading-tight"
-              >
-                I build
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.19 }}
-                className="text-[#e8e7f0] text-3xl md:text-4xl font-bold tracking-tight leading-tight"
-              >
-                AI systems &amp; ML models
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.25 }}
-                className="text-3xl md:text-4xl font-bold tracking-tight leading-tight text-[#e8e7f0]"
-              >
-                that solve real problems.
-              </motion.p>
-            </div>
+              Building AI systems &amp; ML models that solve real problems.
+            </motion.p>
 
             {/* Bio */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.32 }}
+              transition={{ duration: 0.45, delay: 0.34 }}
               className="text-[#7a798e] text-[15px] leading-[1.8] max-w-[420px]"
             >
               B.Tech CSE student at PES University exploring Generative AI,
@@ -96,7 +98,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.37 }}
+              transition={{ duration: 0.4, delay: 0.38 }}
               className="flex items-center gap-1.5 text-[#3a3a52] text-xs font-mono"
             >
               <MapPin size={11} />
@@ -107,7 +109,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.43 }}
+              transition={{ duration: 0.45, delay: 0.44 }}
               className="flex flex-wrap gap-3 mt-1"
             >
               <button
