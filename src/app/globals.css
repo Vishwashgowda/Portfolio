@@ -1,63 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
   --font-mono: var(--font-mono), "Courier New", monospace;
-  --color-bg: #0a0a0f;
-  --color-surface: #111118;
-  --color-elevated: #1a1a24;
-  --color-border: #2a2a3a;
-  --color-text: #f0eff6;
-  --color-muted: #8b8aa0;
-  --color-subtle: #4a4a5a;
-  --color-accent: #7c6af7;
-  --color-accent-light: #a89af9;
-  --color-accent-glow: rgba(124, 106, 247, 0.08);
+
+  --bg: #080810;
+  --bg-2: #0e0e1a;
+  --bg-3: #13131f;
+  --border: #1e1e30;
+  --border-2: #2a2a3e;
+  --text: #e8e7f0;
+  --muted: #7a798e;
+  --subtle: #3a3a52;
+  --accent: #7c6af7;
+  --accent-2: #a89af9;
+  --accent-3: #c4b8ff;
+  --glow: rgba(124, 106, 247, 0.12);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-subtle);
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 9px; }
+::-webkit-scrollbar-thumb:hover { background: var(--subtle); }
+
+::selection { background: rgba(124,106,247,0.28); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Gradient text utility */
+.grad-text {
+  background: linear-gradient(135deg, #a89af9 0%, #7c6af7 40%, #c4b8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Focus visible */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+/* Noise texture overlay on hero */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
 }
 
-/* Selection */
-::selection {
-  background: rgba(124, 106, 247, 0.25);
-  color: #f0eff6;
+/* Glow pulse animation for ZapBot */
+@keyframes zapPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124,106,247,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(124,106,247,0); }
 }
+.zap-pulse { animation: zapPulse 2s ease-in-out infinite; }
 
-/* Thin scrollbar inside terminal */
-.scrollbar-thin::-webkit-scrollbar {
-  width: 4px;
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
-.scrollbar-thumb-\[\#2a2a3a\]::-webkit-scrollbar-thumb {
-  background: #2a2a3a;
-}
+.float-anim { animation: float 3s ease-in-out infinite; }

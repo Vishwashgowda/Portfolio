@@ -8,6 +8,7 @@ import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
+import ZapBot from "@/components/ui/ZapBot";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <ZapBot />
     </>
   );
 }
