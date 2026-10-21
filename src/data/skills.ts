@@ -6,38 +6,39 @@ export interface SkillGroup {
 export const skillGroups: SkillGroup[] = [
   {
     category: "Programming Languages",
-    skills: ["Python", "TypeScript", "JavaScript", "C", "Java", "SQL"],
+    skills: ["Python", "C", "C++", "SQL"],
   },
   {
     category: "AI & Machine Learning",
     skills: [
       "PyTorch",
-      "TensorFlow",
-      "Scikit-learn",
+      "YOLOv8",
+      "BlazePose",
+      "Graph Attention Networks",
       "LangChain",
-      "Hugging Face",
-      "OpenAI API",
-      "Prompt Engineering",
+      "FAISS",
+      "Ollama",
+      "RAG Pipelines",
     ],
   },
   {
     category: "Computer Vision",
-    skills: ["OpenCV", "YOLOv8", "MediaPipe", "dlib", "PIL / Pillow"],
+    skills: ["OpenCV", "MTCNN", "MediaPipe", "Deep Learning", "PIL / Pillow"],
   },
   {
-    category: "RAG & LLM Systems",
-    skills: ["FAISS", "ChromaDB", "LangChain", "RAG Pipelines", "Embeddings", "Vector Search"],
+    category: "Databases & Cloud",
+    skills: ["MySQL", "MongoDB", "Apache Spark", "Apache Kafka", "AWS EC2", "AWS VPC"],
   },
   {
-    category: "Data & Analytics",
-    skills: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Jupyter"],
+    category: "Systems & Tooling",
+    skills: ["Linux CLI", "Git", "GitHub", "Docker", "Kubernetes", "Debugging", "Root Cause Analysis"],
   },
   {
-    category: "Web & APIs",
-    skills: ["Next.js", "React", "Streamlit", "FastAPI", "REST APIs", "HTML", "CSS"],
+    category: "Web Technologies",
+    skills: ["HTML", "CSS", "React", "Flask", "Streamlit"],
   },
   {
-    category: "Developer Tools",
-    skills: ["Git", "GitHub", "VS Code", "Linux", "Docker (basics)"],
+    category: "Software Engineering",
+    skills: ["SDLC", "OOP Concepts", "Design Patterns", "Test Case Design", "Code Review", "Bug Reporting"],
   },
 ];

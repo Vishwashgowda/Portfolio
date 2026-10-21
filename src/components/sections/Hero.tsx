@@ -54,9 +54,18 @@ export default function Hero() {
             </motion.h1>
 
             <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.18 }}
+              className="text-[#a89af9] font-mono text-base tracking-wide"
+            >
+              AI/ML Engineer in the Making
+            </motion.p>
+
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.26 }}
               className="text-[#8b8aa0] text-lg leading-relaxed max-w-md"
             >
               Building intelligent systems with Generative AI, RAG, and Computer

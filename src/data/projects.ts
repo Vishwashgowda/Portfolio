@@ -3,7 +3,6 @@ export interface Project {
   title: string;
   tagline: string;
   description: string;
-  problem: string;
   myRole: string;
   techStack: string[];
   features: string[];
@@ -11,8 +10,6 @@ export interface Project {
   results?: string;
   github?: string;
   demo?: string;
-  paper?: string;
-  image?: string;
   category: "ai-ml" | "computer-vision" | "rag" | "analytics" | "web";
   featured: boolean;
   status: "live" | "private" | "wip";
@@ -22,60 +19,46 @@ export const projects: Project[] = [
   {
     id: "gritsense",
     title: "GritSense",
-    tagline: "Real-time volleyball analytics powered by computer vision.",
+    tagline: "Real-time volleyball group activity recognition and forecasting.",
     description:
-      "GritSense is a real-time volleyball analytics system that uses computer vision to track players, detect ball trajectories, and generate performance statistics during live matches.",
-    problem:
-      "Coaches and analysts lack accessible, affordable tools to extract actionable insights from volleyball matches without expensive broadcast setups.",
+      "A real-time perception pipeline for volleyball analytics using multi-player tracking, pose estimation, and graph attention networks to recognize and forecast group activities during live matches.",
     myRole:
-      "Designed the computer vision pipeline, player tracking module, and the analytics dashboard. Responsible for model selection, integration, and performance optimization.",
-    techStack: [
-      "Python",
-      "OpenCV",
-      "YOLOv8",
-      "PyTorch",
-      "NumPy",
-      "Matplotlib",
-    ],
+      "Led a 4-member team — owned architecture, integration, and delivery end-to-end. Designed the player-association algorithm for robust tracking through occlusion, led code reviews to root-cause failures and enforce best practices. Built and tested the full detection-to-speed-computation pipeline.",
+    techStack: ["Python", "PyTorch", "YOLOv8", "BlazePose", "Graph Attention Networks", "OpenCV"],
     features: [
-      "Real-time player and ball detection",
-      "Trajectory analysis and heatmaps",
-      "Match statistics dashboard",
-      "Frame-by-frame event logging",
+      "Real-time player and ball detection with occlusion handling",
+      "Pose estimation using BlazePose for biomechanical analysis",
+      "Group activity recognition via Graph Attention Networks",
+      "End-to-end detection-to-speed-computation pipeline",
+      "Test-driven validation against real match footage",
     ],
     challenges:
-      "Achieving reliable ball detection at high speeds with minimal latency required careful model tuning and frame interpolation strategies.",
-    github: "https://github.com/Vishwashgowda",
-    status: "private",
+      "Robust player association through occlusion required a custom tracking algorithm. Test scenarios were written against real match footage to catch pipeline-level bugs before deployment.",
+    results:
+      "Hit@1 57.4% · Hit@3 85.3% · Hit@5 93.3% · mAP 36.8 on the CVPR volleyball group-activity benchmark.",
+    status: "wip",
     category: "computer-vision",
     featured: true,
   },
   {
     id: "agro-veritas",
     title: "Agro-Veritas",
-    tagline: "AI-powered coffee disease diagnosis using RAG.",
+    tagline: "Hallucination-aware coffee disease diagnosis using RAG.",
     description:
-      "Agro-Veritas is a domain-specific AI assistant that helps farmers and agronomists diagnose coffee plant diseases through a Retrieval-Augmented Generation (RAG) pipeline grounded in expert agricultural knowledge.",
-    problem:
-      "Farmers in coffee-growing regions often lack timely access to expert agronomists, leading to misdiagnosis, crop loss, and overuse of pesticides.",
+      "An end-to-end Retrieval-Augmented Generation system for diagnosing coffee plant diseases, built with LangChain, FAISS, and Ollama. Reduces hallucinations by grounding responses in a verified agricultural knowledge base.",
     myRole:
-      "Built the end-to-end RAG pipeline including document ingestion, embedding, vector retrieval, and response generation. Designed the conversational interface.",
-    techStack: [
-      "Python",
-      "LangChain",
-      "FAISS",
-      "OpenAI API",
-      "Streamlit",
-      "PyPDF",
-    ],
+      "Owned the full RAG pipeline from architecture through evaluation — document ingestion, vector indexing, retrieval, and response generation. Authored 120 test cases to validate outputs and root-cause failures through code analysis and debugging.",
+    techStack: ["Python", "LangChain", "FAISS", "Ollama", "Streamlit"],
     features: [
-      "Document-grounded disease diagnosis",
-      "Vector similarity search for relevant context",
-      "Conversational Q&A interface",
-      "Source citation for each response",
+      "End-to-end RAG pipeline with LangChain and FAISS",
+      "120 hand-authored test cases for output validation",
+      "Source citation and hallucination monitoring",
+      "Streamlit conversational interface",
     ],
     challenges:
-      "Ensuring the model stayed grounded in the provided documents and didn't hallucinate agronomic advice required careful prompt engineering and retrieval filtering.",
+      "Reducing hallucinations required systematic evaluation — 120 test cases were authored to identify failure modes and guide iterative prompt and retrieval improvements.",
+    results:
+      "Improved Top-1 accuracy from 16.67% → 41.67%. Reduced hallucination rate from 65.55% → 44.72% vs. standard RAG.",
     github: "https://github.com/Vishwashgowda",
     status: "private",
     category: "rag",
@@ -84,28 +67,22 @@ export const projects: Project[] = [
   {
     id: "facepaint",
     title: "FacePaint",
-    tagline: "Localized facial expression transfer using deep learning.",
+    tagline: "Localized facial expression transfer with identity preservation.",
     description:
-      "FacePaint is a localized facial expression transfer project that applies the expression of a source face to a target face while preserving the target's identity and other facial attributes.",
-    problem:
-      "Existing face-swapping tools either transfer entire appearance or require complex 3D models. FacePaint focuses specifically on expression transfer with identity preservation.",
+      "A deep learning project that transfers facial expressions from a source image to a target face while preserving the target's identity. Three approaches were designed and benchmarked to find the optimal accuracy–robustness trade-off.",
     myRole:
-      "Researched the approach, implemented the facial landmark detection pipeline, and developed the blending and transfer logic using deep learning frameworks.",
-    techStack: [
-      "Python",
-      "PyTorch",
-      "MediaPipe",
-      "OpenCV",
-      "dlib",
-    ],
+      "Designed and benchmarked three approaches to facial expression transfer. Implemented adaptive facial masking and MTCNN landmark detection. Validated with a test-to-break approach across edge cases including lighting variation, occlusion, and pose differences.",
+    techStack: ["Python", "PyTorch", "OpenCV", "MTCNN", "Deep Learning"],
     features: [
-      "Facial landmark-based expression isolation",
-      "Identity-preserving expression transfer",
-      "Real-time preview mode",
-      "Batch processing support",
+      "MTCNN-based facial landmark detection",
+      "Adaptive facial masking for identity preservation",
+      "Three benchmarked transfer approaches",
+      "Edge-case validation: lighting, occlusion, pose",
     ],
     challenges:
-      "Cleanly separating expression from identity in the latent space without introducing visual artifacts required iterative experimentation with blending masks.",
+      "Cleanly isolating the expression region without introducing artifacts across diverse lighting and pose conditions required adaptive masking and extensive edge-case testing.",
+    results:
+      "95.35% accuracy on JAFFE dataset. Generalization tested on WIDER-Face across challenging edge cases.",
     github: "https://github.com/Vishwashgowda",
     status: "private",
     category: "computer-vision",

@@ -7,7 +7,7 @@ export const personal = {
   email: "vishwashgowda2005@gmail.com",
   github: "https://github.com/Vishwashgowda",
   linkedin: "https://www.linkedin.com/in/vishwashgowda/",
-  resume: "/resume.pdf", // Drop your resume.pdf into /public
+  resume: "/resume vishwas.pdf",
   about: [
     "I'm a B.Tech Computer Science student at PES University, passionate about Artificial Intelligence, Machine Learning, and Generative AI. I enjoy building intelligent software systems that solve real, meaningful problems.",
     "My work spans Retrieval-Augmented Generation (RAG) systems, computer vision pipelines, and real-time analytics applications. I focus on understanding systems end to end — from design and architecture to testing, debugging, and iterative improvement.",

@@ -73,6 +73,12 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <p className="text-[#8b8aa0] text-sm leading-relaxed">{project.tagline}</p>
 
+      {project.results && (
+        <div className="rounded-lg bg-[#7c6af7]/5 border border-[#7c6af7]/15 px-3 py-2">
+          <p className="text-xs font-mono text-[#a89af9] leading-relaxed">{project.results}</p>
+        </div>
+      )}
+
       <div className="flex flex-wrap gap-1.5 mt-auto">
         {project.techStack.slice(0, 5).map((tech) => (
           <Badge key={tech}>{tech}</Badge>
