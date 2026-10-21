@@ -20,11 +20,11 @@ export default function Home() {
       <Navbar />
       <main className="relative z-10">
         <Hero />
+        <About />
         <Experience />
         <Education />
         <Projects />
         <Skills />
-        <About />
         <Achievements />
         <Contact />
       </main>
