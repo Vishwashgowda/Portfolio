@@ -64,7 +64,7 @@ export default function Navbar() {
           className="font-mono font-bold text-[#f0eff6] tracking-tight text-base hover:text-[#7c6af7] transition-colors"
           aria-label="Home"
         >
-          {personal.displayName}
+          {personal.name}
           <span className="text-[#7c6af7]">.</span>
         </a>
 

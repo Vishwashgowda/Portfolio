@@ -12,21 +12,22 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* Left Column — Intro & Headline */}
           <div className="flex flex-col gap-6">
-            {/* Top Status Bar: Clean version & availability */}
-            <div className="flex items-center gap-4 pb-4 border-b border-[#1e1e30]">
-              {/* Version Badge */}
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#2a2a3e] bg-[#111118] text-xs font-mono text-[#8b8aa0]">
+            {/* Elegant Status Capsule */}
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#26263a] bg-[#12121a]/80 backdrop-blur-md text-xs font-mono w-fit shadow-xs"
+            >
+              <div className="flex items-center gap-1.5 pr-2.5 border-r border-[#26263a]">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-semibold text-[#e8e7f0]">V</span>
-                <span className="text-[#606078]">1.00</span>
+                <span className="font-semibold text-[#e8e7f0]">v1.00</span>
               </div>
-
-              {/* Availability status */}
-              <div className="flex items-center gap-2 text-xs font-mono text-[#8b8aa0]">
-                <span className="inline-block w-2 h-2 rounded-full bg-emerald-400/80 animate-ping" />
-                <span>open to opportunities</span>
-              </div>
-            </div>
+              <span className="text-[#8b8aa0] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80 inline-block" />
+                open to opportunities
+              </span>
+            </motion.div>
 
             {/* Greeting with editorial serif accent */}
             <motion.p
@@ -42,7 +43,7 @@ export default function Hero() {
                 Hello, I&apos;m
               </span>
               <span className="font-semibold text-white underline decoration-1 underline-offset-4 decoration-neutral-500 hover:decoration-white transition-colors cursor-pointer">
-                {personal.name}
+                {personal.displayName}
               </span>{" "}
               <span className="inline-block animate-wave select-none">👋</span>
             </motion.p>
