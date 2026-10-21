@@ -2,88 +2,78 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { experience } from "@/data/experience";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Badge from "@/components/ui/Badge";
-import { Briefcase } from "lucide-react";
 
 export default function Experience() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
 
-  if (experience.length === 0) {
-    return (
-      <section id="experience" className="py-24 px-6 bg-[#0d0d12]">
-        <div className="max-w-6xl mx-auto">
-          <SectionHeading label="// experience" title="Experience" />
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-14 rounded-xl border border-[#2a2a3a] bg-[#111118] p-8 text-center"
-          >
-            <Briefcase size={28} className="text-[#4a4a5a] mx-auto mb-4" />
-            <p className="text-[#8b8aa0] text-sm">
-              Actively seeking internship and research opportunities. Check back soon!
-            </p>
-          </motion.div>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section id="experience" className="py-24 px-6 bg-[#0d0d12]">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading label="// experience" title="Experience" />
+    <section id="experience" className="py-20 px-6">
+      <div className="max-w-3xl mx-auto">
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          className="text-xl font-semibold text-[#e8e7f0] mb-8"
+          ref={ref}
+        >
+          Experience
+        </motion.h2>
 
-        <div ref={ref} className="mt-14 relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 top-0 bottom-0 w-px bg-[#2a2a3a]" />
+        <div className="flex flex-col">
+          {experience.map((item, i) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="group relative flex flex-col gap-2.5 py-6 border-b border-[#1e1e30] last:border-0 hover:bg-[#ffffff03] transition-colors -mx-4 px-4 rounded-lg"
+            >
+              {/* Role + Period */}
+              <div className="flex items-start justify-between gap-6 flex-wrap">
+                <h3 className="font-semibold text-[#e8e7f0] text-base leading-snug group-hover:text-[#a89af9] transition-colors">
+                  {item.role}
+                </h3>
+                <span className="text-xs font-mono text-[#8b8aa0] whitespace-nowrap shrink-0 mt-0.5">
+                  {item.startDate} — {item.current ? "Present" : item.endDate}
+                </span>
+              </div>
 
-          <div className="flex flex-col gap-10">
-            {experience.map((entry, i) => (
-              <motion.div
-                key={entry.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
-                className="relative pl-12"
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-0 top-1.5 w-8 h-8 rounded-full border border-[#7c6af7]/50 bg-[#0d0d12] flex items-center justify-center">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#7c6af7]" />
-                </div>
+              {/* Organization */}
+              <div className="text-sm font-medium text-[#7c6af7]">
+                {item.organization}
+              </div>
 
-                <div className="rounded-xl border border-[#2a2a3a] bg-[#111118] p-6 hover:border-[#7c6af7]/30 transition-colors">
-                  <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                    <div>
-                      <h3 className="font-semibold text-[#f0eff6]">{entry.role}</h3>
-                      <p className="text-[#7c6af7] text-sm">{entry.organization}</p>
-                    </div>
-                    <span className="text-xs font-mono text-[#4a4a5a] whitespace-nowrap">
-                      {entry.startDate} – {entry.current ? "Present" : entry.endDate}
+              {/* Description bullet points */}
+              {item.description && item.description.length > 0 && (
+                <ul className="flex flex-col gap-1.5 mt-1">
+                  {item.description.map((desc, dIdx) => (
+                    <li
+                      key={dIdx}
+                      className="text-sm text-[#8b8aa0] leading-relaxed flex items-start gap-2"
+                    >
+                      <span className="text-[#7c6af7] select-none shrink-0">—</span>
+                      <span>{desc}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Technologies / tags */}
+              {item.technologies && item.technologies.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {item.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#1e1e2e] text-[#a89af9] border border-[#2a2a40]"
+                    >
+                      {tech}
                     </span>
-                  </div>
-                  <ul className="flex flex-col gap-1.5 mb-4">
-                    {entry.description.map((d, j) => (
-                      <li key={j} className="text-[#8b8aa0] text-sm flex gap-2">
-                        <span className="text-[#7c6af7] shrink-0">›</span>
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                  {entry.technologies && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {entry.technologies.map((t) => (
-                        <Badge key={t}>{t}</Badge>
-                      ))}
-                    </div>
-                  )}
+                  ))}
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              )}
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

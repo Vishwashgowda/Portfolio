@@ -74,7 +74,7 @@ export default function Projects() {
                 >
                   {project.title}
                 </span>
-                <span className="text-[#3a3a52] text-sm truncate hidden sm:block">
+                <span className="text-[#8b8aa0] text-sm truncate hidden sm:block">
                   {project.tagline}
                 </span>
               </div>
@@ -89,13 +89,13 @@ export default function Projects() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#3a3a52] hover:text-[#a89af9] transition-colors"
+                    className="text-[#8b8aa0] hover:text-[#a89af9] transition-colors"
                     aria-label={`GitHub for ${project.title}`}
                   >
                     <ArrowUpRight size={15} />
                   </a>
                 ) : (
-                  <span className="text-[#3a3a52]" title="Private repo">
+                  <span className="text-[#8b8aa0]" title="Private repo">
                     <Lock size={13} />
                   </span>
                 )}

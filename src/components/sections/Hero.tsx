@@ -77,9 +77,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.28 }}
-              className="text-[#3a3a52] text-sm font-mono"
+              className="text-[#9ca3af] text-sm font-mono"
             >
-              Building AI systems &amp; ML models that solve real problems.
+              I build AI systems &amp; ML models that solve real problems.
             </motion.p>
 
             {/* Bio */}
