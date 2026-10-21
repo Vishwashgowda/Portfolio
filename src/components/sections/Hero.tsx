@@ -40,17 +40,14 @@ export default function Hero() {
 
               <button
                 onClick={() => {
-                  const next = !isDark;
-                  setIsDark(next);
-                  if (next) {
-                    document.body.classList.remove("light");
-                    document.documentElement.setAttribute("data-theme", "dark");
-                    localStorage.setItem("theme", "dark");
-                  } else {
-                    document.body.classList.add("light");
-                    document.documentElement.setAttribute("data-theme", "light");
-                    localStorage.setItem("theme", "light");
-                  }
+                  const nextIsDark = !isDark;
+                  setIsDark(nextIsDark);
+                  const isLightMode = !nextIsDark;
+                  document.documentElement.classList.toggle("light", isLightMode);
+                  document.body.classList.toggle("light", isLightMode);
+                  document.documentElement.setAttribute("data-theme", isLightMode ? "light" : "dark");
+                  localStorage.setItem("theme", isLightMode ? "light" : "dark");
+                  window.dispatchEvent(new Event("theme-change"));
                 }}
                 className="p-1.5 rounded-lg border border-[#2a2a3e] bg-[#111118] text-[#8b8aa0] hover:text-[#e8e7f0] hover:border-[#3d3d5c] transition-all cursor-pointer"
                 title="Toggle mode"

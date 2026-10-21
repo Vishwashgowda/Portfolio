@@ -52,8 +52,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}>
-      <body className="bg-[#080810] text-[#e8e7f0] antialiased" style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
+      <body className="antialiased" style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
         {children}
       </body>
     </html>

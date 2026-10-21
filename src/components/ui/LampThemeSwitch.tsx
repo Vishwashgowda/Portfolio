@@ -8,38 +8,52 @@ export default function LampThemeSwitch() {
   const [flash, setFlash] = useState(false);
   const [clickPos, setClickPos] = useState({ x: 0, y: 0 });
 
-  // Load initial theme from localStorage or system preference
+  // Sync with current theme on mount
   useEffect(() => {
     const saved = localStorage.getItem("theme");
-    if (saved === "light") {
-      setIsLight(true);
-      document.body.classList.add("light");
-      document.documentElement.setAttribute("data-theme", "light");
-    }
+    const isLightMode =
+      saved === "light" ||
+      (!saved && window.matchMedia("(prefers-color-scheme: light)").matches);
+
+    setIsLight(isLightMode);
+    document.documentElement.classList.toggle("light", isLightMode);
+    document.body.classList.toggle("light", isLightMode);
+    document.documentElement.setAttribute("data-theme", isLightMode ? "light" : "dark");
+
+    const handleThemeChange = () => {
+      const active = document.documentElement.classList.contains("light");
+      setIsLight(active);
+    };
+
+    window.addEventListener("theme-change", handleThemeChange);
+    return () => window.removeEventListener("theme-change", handleThemeChange);
   }, []);
 
   // Web Audio click-clack sound effect for the pull chain switch
   const playSwitchSound = (turnOn: boolean) => {
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
       const ctx = new AudioCtx();
-      
-      // Mechanical metallic snap
+
+      // Primary mechanical metallic snap
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "triangle";
       osc.frequency.setValueAtTime(turnOn ? 1200 : 700, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.08);
-      
+
       gain.gain.setValueAtTime(0.35, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
-      
+
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.09);
 
-      // Secondary click reverberation
+      // Secondary click echo
       setTimeout(() => {
         try {
           const osc2 = ctx.createOscillator();
@@ -69,18 +83,15 @@ export default function LampThemeSwitch() {
     playSwitchSound(nextState);
     setIsLight(nextState);
 
-    if (nextState) {
-      document.body.classList.add("light");
-      document.documentElement.setAttribute("data-theme", "light");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.body.classList.remove("light");
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("theme", "dark");
-    }
+    // Apply to DOM immediately
+    document.documentElement.classList.toggle("light", nextState);
+    document.body.classList.toggle("light", nextState);
+    document.documentElement.setAttribute("data-theme", nextState ? "light" : "dark");
+    localStorage.setItem("theme", nextState ? "light" : "dark");
+    window.dispatchEvent(new Event("theme-change"));
 
     setTimeout(() => setIsPulling(false), 300);
-    setTimeout(() => setFlash(false), 600);
+    setTimeout(() => setFlash(false), 550);
   };
 
   return (
@@ -91,14 +102,14 @@ export default function LampThemeSwitch() {
           <motion.div
             initial={{
               clipPath: `circle(0px at ${clickPos.x || window.innerWidth - 60}px ${clickPos.y || 100}px)`,
-              opacity: 0.9,
+              opacity: 0.95,
             }}
             animate={{
               clipPath: `circle(${Math.max(window.innerWidth, window.innerHeight) * 1.5}px at ${clickPos.x || window.innerWidth - 60}px ${clickPos.y || 100}px)`,
               opacity: 0,
             }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className={`fixed inset-0 pointer-events-none z-50 ${
               isLight ? "bg-amber-100" : "bg-[#080810]"
             }`}
@@ -109,7 +120,7 @@ export default function LampThemeSwitch() {
       {/* Hanging Lamp Fixture — Top right margin */}
       <div className="fixed top-0 right-6 sm:right-12 lg:right-20 z-40 flex flex-col items-center select-none">
         {/* Hanging wire from ceiling */}
-        <div className="w-[1.5px] h-12 bg-gradient-to-b from-neutral-600 to-neutral-400" />
+        <div className="w-[1.5px] h-12 bg-gradient-to-b from-neutral-500 to-neutral-400" />
 
         {/* Brass socket cap */}
         <div className="w-5 h-3.5 rounded-t-sm bg-gradient-to-r from-amber-700 via-amber-500 to-amber-800 shadow-sm" />
@@ -125,31 +136,31 @@ export default function LampThemeSwitch() {
           <div
             className={`relative w-8 h-10 rounded-b-full rounded-t-lg transition-all duration-500 flex items-center justify-center ${
               isLight
-                ? "bg-amber-100/90 shadow-[0_0_40px_16px_rgba(251,191,36,0.55)] border border-amber-300"
-                : "bg-white/5 border border-white/20 shadow-[0_0_10px_rgba(255,255,255,0.05)] hover:border-amber-400/50"
+                ? "bg-amber-100 shadow-[0_0_40px_16px_rgba(251,191,36,0.6)] border-2 border-amber-300"
+                : "bg-white/10 border border-white/20 shadow-[0_0_10px_rgba(255,255,255,0.05)] hover:border-amber-400/60"
             }`}
           >
             {/* Filament inside bulb */}
             <svg viewBox="0 0 24 24" className="w-5 h-5">
               <path
                 d="M9 12 L11 8 L13 8 L15 12"
-                stroke={isLight ? "#f59e0b" : "#52525b"}
-                strokeWidth="1.5"
+                stroke={isLight ? "#f59e0b" : "#71717a"}
+                strokeWidth="1.8"
                 fill="none"
                 className="transition-colors duration-300"
               />
               <circle
                 cx="12"
                 cy="8"
-                r="1.5"
-                fill={isLight ? "#fbbf24" : "#3f3f46"}
+                r="1.8"
+                fill={isLight ? "#fbbf24" : "#52525b"}
                 className={isLight ? "animate-pulse" : ""}
               />
             </svg>
 
             {/* Ambient light cone cast downwards when turned on */}
             {isLight && (
-              <div className="absolute top-8 w-32 h-44 bg-gradient-to-b from-amber-300/25 via-amber-200/5 to-transparent -z-10 pointer-events-none blur-md rounded-full" />
+              <div className="absolute top-8 w-36 h-48 bg-gradient-to-b from-amber-300/30 via-amber-200/5 to-transparent -z-10 pointer-events-none blur-md rounded-full" />
             )}
           </div>
 
@@ -175,7 +186,7 @@ export default function LampThemeSwitch() {
 
             {/* Brass teardrop pull handle */}
             <div
-              className={`w-3 h-4 rounded-b-full rounded-t-sm transition-all duration-300 shadow-md ${
+              className={`w-3.5 h-4.5 rounded-b-full rounded-t-sm transition-all duration-300 shadow-md ${
                 isLight
                   ? "bg-gradient-to-b from-amber-400 to-amber-600 scale-105"
                   : "bg-gradient-to-b from-neutral-400 to-neutral-600 group-hover:from-amber-500 group-hover:to-amber-700"
@@ -187,9 +198,9 @@ export default function LampThemeSwitch() {
         {/* Text prompt below cord */}
         <button
           onClick={toggleTheme}
-          className="mt-2 text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 rounded border border-[#2a2a3e] bg-[#111118]/80 text-[#8b8aa0] hover:text-[#e8e7f0] hover:border-amber-400/50 transition-all cursor-pointer backdrop-blur flex items-center gap-1 shadow-sm"
+          className="mt-2 text-[10px] font-mono tracking-wider uppercase px-2.5 py-0.5 rounded border border-[#2a2a3e] bg-[#111118] text-[#8b8aa0] hover:text-[#e8e7f0] hover:border-amber-400/50 transition-all cursor-pointer backdrop-blur flex items-center gap-1.5 shadow-sm"
         >
-          <span className={isLight ? "text-amber-400 animate-spin" : "text-[#7a798e]"}>
+          <span className={isLight ? "text-amber-500 font-bold" : "text-[#7a798e]"}>
             {isLight ? "☀" : "💡"}
           </span>
           <span>{isLight ? "lights off" : "fire light"}</span>

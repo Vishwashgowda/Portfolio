@@ -10,97 +10,47 @@
   --border: #1e1e30;
   --border-2: #2a2a3e;
   --text: #e8e7f0;
-  --muted: #7a798e;
-  --subtle: #3a3a52;
+  --muted: #8b8aa0;
+  --subtle: #4a4a62;
   --accent: #7c6af7;
   --accent-2: #a89af9;
   --accent-3: #c4b8ff;
   --glow: rgba(124, 106, 247, 0.12);
+  --dot-color: rgba(255, 255, 255, 0.08);
 }
 
-html { scroll-behavior: smooth; }
+html.light,
+html[data-theme="light"],
+body.light {
+  --bg: #f5f5fa;
+  --bg-2: #ececf4;
+  --bg-3: #e2e2ee;
+  --border: #e0e0ec;
+  --border-2: #d2d2e2;
+  --text: #12121e;
+  --muted: #56556e;
+  --subtle: #7a7990;
+  --accent: #6d58f5;
+  --accent-2: #7c6af7;
+  --accent-3: #9585ff;
+  --glow: rgba(109, 88, 245, 0.12);
+  --dot-color: rgba(0, 0, 0, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 24px 24px;
   background-attachment: fixed;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-/* Light Theme Mode */
-body.light, [data-theme="light"] {
-  --bg: #f8f8fc;
-  --bg-2: #f0f0f7;
-  --bg-3: #e6e6f2;
-  --border: #e0e0ee;
-  --border-2: #d4d4e6;
-  --text: #12121e;
-  --muted: #56556e;
-  --subtle: #8a89a0;
-  --accent: #6d58f5;
-  --accent-2: #7c6af7;
-  --accent-3: #9585ff;
-}
-
-body.light {
-  background-color: #f8f8fc !important;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px) !important;
-  color: #12121e !important;
-}
-
-body.light [class*="bg-[#080810]"],
-body.light [class*="bg-[#0b0b14]"],
-body.light [class*="bg-[#0d0d12]"] {
-  background-color: #f8f8fc !important;
-}
-
-body.light [class*="bg-[#101018]"],
-body.light [class*="bg-[#111118]"],
-body.light [class*="bg-[#12121c]"] {
-  background-color: #ffffff !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-body.light [class*="bg-[#181824]"],
-body.light [class*="bg-[#1e1e2e]"],
-body.light [class*="bg-[#1e1e30]"] {
-  background-color: #f0f0f8 !important;
-}
-
-body.light [class*="border-[#1e1e30]"],
-body.light [class*="border-[#2a2a3a]"],
-body.light [class*="border-[#2a2a3e]"],
-body.light [class*="border-[#252538]"],
-body.light [class*="border-[#222234]"] {
-  border-color: #e2e2ee !important;
-}
-
-body.light [class*="text-[#e8e7f0]"],
-body.light [class*="text-[#f0eff6]"],
-body.light [class*="text-[#c8c7d8]"] {
-  color: #12121e !important;
-}
-
-body.light [class*="text-[#8b8aa0]"],
-body.light [class*="text-[#7a798e]"] {
-  color: #58576e !important;
-}
-
-body.light [class*="text-[#3a3a52]"] {
-  color: #8c8ba2 !important;
-}
-
-body.light .text-white {
-  color: #0c0c14 !important;
-}
-
-body.light nav {
-  background-color: rgba(248, 248, 252, 0.85) !important;
-  border-color: #e2e2ee !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
 }
 
 /* Scrollbar */
@@ -120,25 +70,101 @@ body.light nav {
   background-clip: text;
 }
 
-/* Noise texture overlay on hero */
-.noise::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  opacity: 0.4;
+/* =========================================================
+   LIGHT THEME OVERRIDES (Comprehensive & High Specificity)
+   ========================================================= */
+
+html.light body {
+  background-color: #f5f5fa !important;
+  color: #12121e !important;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px) !important;
 }
 
-/* Glow pulse animation for ZapBot */
-@keyframes zapPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(124,106,247,0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(124,106,247,0); }
+/* Dark section backgrounds to light */
+html.light main,
+html.light section,
+html.light div[class*="bg-[#080810]"],
+html.light div[class*="bg-[#0b0b14]"],
+html.light div[class*="bg-[#0d0d12]"] {
+  background-color: transparent !important;
 }
-.zap-pulse { animation: zapPulse 2s ease-in-out infinite; }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+/* Card surfaces */
+html.light div[class*="bg-[#101018]"],
+html.light div[class*="bg-[#111118]"],
+html.light div[class*="bg-[#12121c]"] {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
-.float-anim { animation: float 3s ease-in-out infinite; }
+
+/* Tags, badges, and sub-elements */
+html.light div[class*="bg-[#181824]"],
+html.light div[class*="bg-[#1e1e2e]"],
+html.light span[class*="bg-[#181824]"],
+html.light span[class*="bg-[#1e1e2e]"],
+html.light button[class*="bg-[#181824]"],
+html.light button[class*="bg-[#111118]"],
+html.light kbd[class*="bg-[#1e1e2e]"] {
+  background-color: #ededf6 !important;
+  color: #12121e !important;
+}
+
+/* Borders */
+html.light *[class*="border-[#1e1e30]"],
+html.light *[class*="border-[#2a2a3e]"],
+html.light *[class*="border-[#2a2a40]"],
+html.light *[class*="border-[#252538]"],
+html.light *[class*="border-[#222234]"],
+html.light *[class*="border-[#2e2e44]"] {
+  border-color: #dedee8 !important;
+}
+
+/* Typography */
+html.light *[class*="text-[#e8e7f0]"],
+html.light *[class*="text-[#f0eff6]"],
+html.light .text-white {
+  color: #111118 !important;
+}
+
+html.light *[class*="text-[#8b8aa0]"],
+html.light *[class*="text-[#7a798e]"],
+html.light *[class*="text-[#606078]"] {
+  color: #58576e !important;
+}
+
+html.light *[class*="text-[#3a3a52]"] {
+  color: #8c8ba2 !important;
+}
+
+html.light *[class*="text-[#c4b8ff]"] {
+  color: #6352e8 !important;
+}
+
+/* Navigation bar */
+html.light nav {
+  background-color: rgba(245, 245, 250, 0.88) !important;
+  border-color: #dedee8 !important;
+}
+
+html.light nav a {
+  color: #58576e !important;
+}
+
+html.light nav a:hover {
+  color: #111118 !important;
+}
+
+/* Command palette & popups */
+html.light div[class*="bg-[#111118]"] {
+  background-color: #ffffff !important;
+  border-color: #dedee8 !important;
+  color: #12121e !important;
+}
+
+html.light div[class*="bg-[#0c0c14]"] {
+  background-color: #f7f7fc !important;
+}
+
+html.light input {
+  color: #12121e !important;
+}
