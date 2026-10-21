@@ -4,8 +4,7 @@ import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
-import Experience from "@/components/sections/Experience";
-import Education from "@/components/sections/Education";
+import ExperienceEducation from "@/components/sections/ExperienceEducation";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
 import ZapBot from "@/components/ui/ZapBot";
@@ -17,10 +16,9 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <ExperienceEducation />
         <Projects />
         <Skills />
-        <Experience />
-        <Education />
         <Achievements />
         <Contact />
       </main>
