@@ -1,41 +1,80 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { skillGroups } from "@/data/skills";
-import SectionHeading from "@/components/ui/SectionHeading";
+
+const stack = [
+  {
+    num: "01",
+    label: "Language",
+    items: ["Python", "C", "C++", "SQL"],
+  },
+  {
+    num: "02",
+    label: "ML & Deep Learning",
+    items: ["PyTorch", "YOLOv8", "BlazePose", "Graph Attention Networks", "MTCNN", "OpenCV"],
+  },
+  {
+    num: "03",
+    label: "Workflow & AI",
+    items: ["LangChain", "FAISS", "Ollama", "RAG", "Streamlit", "MediaPipe"],
+  },
+  {
+    num: "04",
+    label: "Databases & Cloud",
+    items: ["MySQL", "MongoDB", "AWS EC2", "AWS VPC", "Apache Spark", "Kafka"],
+  },
+  {
+    num: "05",
+    label: "Tooling",
+    items: ["Linux CLI", "Git", "GitHub", "Docker", "Kubernetes", "Flask"],
+  },
+  {
+    num: "06",
+    label: "Engineering",
+    items: ["SDLC", "OOP", "Design Patterns", "Test Case Design", "Code Review", "Root Cause Analysis"],
+  },
+];
 
 export default function Skills() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="skills" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          label="// skills"
-          title="Technical Skills"
-          subtitle="Technologies and tools I work with regularly."
-        />
+    <section id="skills" className="py-24 px-6 bg-[#0b0b14]">
+      <div className="max-w-3xl mx-auto">
+        <motion.h2
+          ref={ref}
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          className="text-xl font-semibold text-[#e8e7f0] mb-10"
+        >
+          Stack
+        </motion.h2>
 
-        <div ref={ref} className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillGroups.map((group, i) => (
+        <div className="flex flex-col">
+          {stack.map((group, i) => (
             <motion.div
-              key={group.category}
-              initial={{ opacity: 0, y: 24 }}
+              key={group.label}
+              initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.45, delay: i * 0.07 }}
-              className="rounded-xl border border-[#2a2a3a] bg-[#111118] p-5 hover:border-[#7c6af7]/30 transition-colors"
+              transition={{ duration: 0.4, delay: i * 0.06 }}
+              className="flex items-start gap-6 py-4 border-b border-[#1e1e30] last:border-0"
             >
-              <p className="text-xs font-mono text-[#7c6af7] uppercase tracking-wider mb-4">
-                {group.category}
-              </p>
+              {/* Number + label */}
+              <div className="w-36 shrink-0 flex items-center gap-2 pt-0.5">
+                <span className="text-xs font-mono text-[#3a3a52]">{group.num}</span>
+                <span className="text-sm text-[#7a798e]">{group.label}</span>
+              </div>
+
+              {/* Chips */}
               <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
+                {group.items.map((item) => (
                   <span
-                    key={skill}
-                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#1a1a24] border border-[#2a2a3a] text-[#c8c7d8] hover:border-[#7c6af7]/30 hover:text-[#f0eff6] transition-colors cursor-default"
+                    key={item}
+                    className="text-sm text-[#e8e7f0] hover:text-[#a89af9] transition-colors cursor-default"
                   >
-                    {skill}
+                    {item}
                   </span>
                 ))}
               </div>
