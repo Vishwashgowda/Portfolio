@@ -8,60 +8,64 @@ export default function Education() {
   const isInView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="education" className="py-16 px-6">
-      <div className="max-w-3xl mx-auto">
+    <section id="education" className="py-6 px-6">
+      <div className="max-w-2xl mx-auto">
         <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-xl font-semibold text-[#e8e7f0] mb-8"
           ref={ref}
+          initial={{ opacity: 0, y: 12 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.4 }}
+          className="text-lg font-semibold text-[#e8e7f0] mb-6 flex items-center gap-2"
         >
-          Education
+          <span>Education</span>
         </motion.h2>
 
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-4">
           {education.map((edu, i) => (
             <motion.div
               key={edu.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="group relative flex flex-col gap-2 py-6 border-b border-[#1e1e30] last:border-0 hover:bg-[#ffffff03] transition-colors -mx-4 px-4 rounded-lg"
+              className="rounded-xl border border-[#1e1e30] bg-[#101018]/60 p-5 hover:border-[#2f2f45] transition-all hover:bg-[#12121c]"
             >
-              {/* Degree + Period */}
-              <div className="flex items-start justify-between gap-6 flex-wrap">
-                <h3 className="font-semibold text-[#e8e7f0] text-base leading-snug group-hover:text-[#a89af9] transition-colors">
+              <div className="flex flex-col gap-1">
+                {/* Degree */}
+                <h3 className="font-semibold text-[#e8e7f0] text-[15px]">
                   {edu.degree ? `${edu.degree} in ${edu.specialization}` : edu.specialization}
                 </h3>
-                <span className="text-xs font-mono text-[#8b8aa0] whitespace-nowrap shrink-0 mt-0.5">
-                  {edu.startDate} — {edu.current ? "Present" : edu.endDate}
-                </span>
-              </div>
 
-              {/* Institution + Note */}
-              <div className="flex items-center gap-2 text-sm">
-                <span className="text-[#7c6af7] font-medium">{edu.institution}</span>
-                {edu.current && (
-                  <span className="text-xs font-mono text-[#8b8aa0]">
-                    · Expected {edu.endDate}
+                {/* Institution & Dates */}
+                <p className="text-xs font-mono text-[#8b8aa0]">
+                  <span className="text-[#a89af9]">{edu.institution}</span>
+                  {" · "}
+                  <span>
+                    {edu.startDate} — {edu.current ? "Present" : edu.endDate}
                   </span>
+                  {edu.current && (
+                    <span className="text-[#7c6af7]"> · Expected {edu.endDate}</span>
+                  )}
+                </p>
+
+                {/* Description or details */}
+                <p className="text-xs text-[#8b8aa0] leading-relaxed mt-2">
+                  Pursuing studies in Computer Science with a strong emphasis on Artificial Intelligence, Machine Learning systems, Data Structures, and Software Architecture.
+                </p>
+
+                {/* Coursework */}
+                {edu.coursework && edu.coursework.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {edu.coursework.map((c) => (
+                      <span
+                        key={c}
+                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#181824] text-[#8b8aa0] border border-[#222234]"
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </div>
                 )}
               </div>
-
-              {/* Coursework */}
-              {edu.coursework && edu.coursework.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mt-2">
-                  {edu.coursework.map((course) => (
-                    <span
-                      key={course}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#1e1e2e] text-[#a89af9] border border-[#2a2a40]"
-                    >
-                      {course}
-                    </span>
-                  ))}
-                </div>
-              )}
             </motion.div>
           ))}
         </div>

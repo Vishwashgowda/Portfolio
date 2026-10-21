@@ -32,14 +32,14 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 px-6" onMouseMove={handleMouseMove}>
-      <div className="max-w-3xl mx-auto">
+    <section id="projects" className="py-10 px-6" onMouseMove={handleMouseMove}>
+      <div className="max-w-2xl mx-auto">
         <motion.h2
           ref={ref}
           initial={{ opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="text-xl font-semibold text-[#e8e7f0] mb-10"
+          className="text-lg font-semibold text-[#e8e7f0] mb-6"
         >
           Projects
         </motion.h2>

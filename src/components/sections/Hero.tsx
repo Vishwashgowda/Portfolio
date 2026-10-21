@@ -1,164 +1,119 @@
 "use client";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin } from "lucide-react";
+import { Globe, Search, Moon, Sun } from "lucide-react";
 import { personal } from "@/data/personal";
-import Terminal from "@/components/ui/Terminal";
-import NeuralCanvas from "@/components/ui/NeuralCanvas";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons/SocialIcons";
+import CommandPalette from "@/components/ui/CommandPalette";
 
 export default function Hero() {
-  const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden"
-    >
-      <NeuralCanvas />
-      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full bg-[#7c6af7]/5 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#080810] to-transparent pointer-events-none" />
+    <>
+      <CommandPalette isOpen={cmdOpen} onClose={() => setCmdOpen(false)} />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 w-full">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-          {/* LEFT */}
-          <div className="flex flex-col gap-5">
-
-            {/* Greeting */}
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="flex items-center gap-2 text-sm font-mono text-[#7a798e]"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block shrink-0" />
-              Hello, I&apos;m{" "}
-              <span className="text-[#a89af9] font-semibold">Vishwas H Gowda</span>
-              {" "}👋
-            </motion.p>
-
-            {/* BIG headline — the identity */}
-            <div className="flex flex-col gap-0.5">
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] text-[#e8e7f0]"
-              >
-                Intelligence
-              </motion.h1>
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]"
-                style={{
-                  background: "linear-gradient(120deg, #a89af9 0%, #7c6af7 50%, #c4b8ff 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                Engineer
-              </motion.h1>
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.20, ease: [0.22, 1, 0.36, 1] }}
-                className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] text-[#e8e7f0]"
-              >
-                in the Making.
-              </motion.h1>
+      <section id="home" className="pt-24 pb-12 px-6">
+        <div className="max-w-2xl mx-auto flex flex-col gap-8">
+          {/* Top Bar inside centered container: [V 1.00] | Ctrl K | Theme toggle */}
+          <div className="flex items-center justify-between pb-6 border-b border-[#1e1e30]">
+            {/* Version Badge */}
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#2a2a3e] bg-[#111118] text-xs font-mono text-[#8b8aa0]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="font-semibold text-[#e8e7f0]">V</span>
+              <span className="text-[#606078]">1.00</span>
             </div>
 
-            {/* Smaller supporting line */}
+            {/* Right Controls: Ctrl K + Theme toggle */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setCmdOpen(true)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#2a2a3e] bg-[#111118] text-xs font-mono text-[#8b8aa0] hover:text-[#e8e7f0] hover:border-[#3d3d5c] transition-all cursor-pointer shadow-sm"
+                title="Search (Ctrl + K)"
+              >
+                <Search size={13} className="text-[#8b8aa0]" />
+                <span className="hidden sm:inline">Search</span>
+                <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-[#1e1e2e] text-[#a89af9] border border-[#2e2e44]">
+                  Ctrl K
+                </kbd>
+              </button>
+
+              <button
+                onClick={() => setIsDark(!isDark)}
+                className="p-1.5 rounded-lg border border-[#2a2a3e] bg-[#111118] text-[#8b8aa0] hover:text-[#e8e7f0] hover:border-[#3d3d5c] transition-all cursor-pointer"
+                title="Toggle mode"
+                aria-label="Toggle theme"
+              >
+                {isDark ? <Moon size={14} /> : <Sun size={14} />}
+              </button>
+            </div>
+          </div>
+
+          {/* Hero Content */}
+          <div className="flex flex-col gap-5">
+            {/* Greeting with editorial serif accent */}
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.28 }}
-              className="text-[#9ca3af] text-sm font-mono"
+              transition={{ duration: 0.4 }}
+              className="text-base text-[#e8e7f0]"
             >
-              I build AI systems &amp; ML models that solve real problems.
+              <span
+                style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+                className="italic text-lg text-[#c4b8ff] mr-1.5"
+              >
+                Hello, I&apos;m
+              </span>
+              <span className="font-semibold text-white underline decoration-1 underline-offset-4 decoration-neutral-500 hover:decoration-white transition-colors cursor-pointer">
+                {personal.name}
+              </span>{" "}
+              <span className="inline-block animate-wave select-none">👋</span>
             </motion.p>
 
-            {/* Bio */}
+            {/* Main Headline with underlined interactive phrases */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="flex flex-col gap-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#e8e7f0] leading-snug"
+            >
+              <p>I build</p>
+              <p>
+                <span className="underline decoration-2 underline-offset-4 decoration-[#7c6af7] hover:decoration-[#a89af9] text-white transition-colors cursor-pointer">
+                  AI systems
+                </span>{" "}
+                and{" "}
+                <span className="underline decoration-2 underline-offset-4 decoration-[#7c6af7] hover:decoration-[#a89af9] text-white transition-colors cursor-pointer">
+                  ML models
+                </span>{" "}
+                to solve real world problems.
+              </p>
+            </motion.div>
+
+            {/* Sub-headline / bio */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.34 }}
-              className="text-[#7a798e] text-[15px] leading-[1.8] max-w-[420px]"
+              transition={{ duration: 0.45, delay: 0.16 }}
+              className="text-sm text-[#8b8aa0] leading-relaxed max-w-xl"
             >
-              B.Tech CSE student at PES University exploring Generative AI,
-              RAG pipelines, and Computer Vision — focused on building things
-              that work end-to-end.
+              Intelligence Engineer in the making experimenting with generative AI,
+              retrieval-augmented generation (RAG) pipelines, and computer vision systems to simplify processes and enhance efficiency.
             </motion.p>
 
             {/* Location */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.38 }}
-              className="flex items-center gap-1.5 text-[#3a3a52] text-xs font-mono"
+              transition={{ duration: 0.45, delay: 0.22 }}
+              className="flex items-center gap-2 text-xs font-mono text-[#8b8aa0] pt-1"
             >
-              <MapPin size={11} />
-              <span>{personal.location}</span>
-            </motion.div>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.44 }}
-              className="flex flex-wrap gap-3 mt-1"
-            >
-              <button
-                onClick={() => scrollTo("projects")}
-                className="px-5 py-2.5 rounded-lg bg-[#7c6af7] text-white font-semibold text-sm hover:bg-[#6a58e0] active:scale-95 transition-all shadow-[0_0_24px_rgba(124,106,247,0.25)]"
-              >
-                See my projects
-              </button>
-              <button
-                onClick={() => scrollTo("contact")}
-                className="px-5 py-2.5 rounded-lg border border-[#2a2a3e] text-[#e8e7f0] font-semibold text-sm hover:border-[#7c6af7]/50 hover:bg-[#7c6af7]/5 active:scale-95 transition-all"
-              >
-                Get in touch
-              </button>
-            </motion.div>
-
-            {/* Socials */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.52 }}
-              className="flex items-center gap-5 pt-1"
-            >
-              <a href={personal.github} target="_blank" rel="noopener noreferrer"
-                className="text-[#3a3a52] hover:text-[#e8e7f0] transition-colors" aria-label="GitHub">
-                <GitHubIcon size={19} />
-              </a>
-              <a href={personal.linkedin} target="_blank" rel="noopener noreferrer"
-                className="text-[#3a3a52] hover:text-[#e8e7f0] transition-colors" aria-label="LinkedIn">
-                <LinkedInIcon size={19} />
-              </a>
-              <a href={`mailto:${personal.email}`}
-                className="text-[#3a3a52] hover:text-[#e8e7f0] transition-colors" aria-label="Email">
-                <Mail size={19} />
-              </a>
+              <Globe size={14} className="text-[#7c6af7]" />
+              <span>Bangalore, India</span>
             </motion.div>
           </div>
-
-          {/* RIGHT — Terminal */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Terminal />
-          </motion.div>
-
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
