@@ -12,21 +12,15 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* Left Column — Intro & Headline */}
           <div className="flex flex-col gap-6">
-            {/* Elegant Status Capsule */}
+            {/* Status Pill */}
             <motion.div
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#26263a] bg-[#12121a]/80 backdrop-blur-md text-xs font-mono w-fit shadow-xs"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#26263a] bg-[#12121a]/80 backdrop-blur-md text-xs font-mono w-fit text-[#8b8aa0] shadow-xs"
             >
-              <div className="flex items-center gap-1.5 pr-2.5 border-r border-[#26263a]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-semibold text-[#e8e7f0]">v1.00</span>
-              </div>
-              <span className="text-[#8b8aa0] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80 inline-block" />
-                open to opportunities
-              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>open to opportunities</span>
             </motion.div>
 
             {/* Greeting with editorial serif accent */}
