@@ -40,18 +40,20 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* Tagline */}
-            <motion.p
+            {/* Highlighted tagline */}
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.07 }}
-              className="text-xs font-mono uppercase tracking-[0.18em] text-[#7c6af7]"
             >
-              Intelligence Engineer in the Making
-            </motion.p>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#7c6af7]/40 bg-[#7c6af7]/10 text-[#a89af9] text-xs font-mono tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7c6af7] animate-pulse shrink-0" />
+                Intelligence Engineer in the Making
+              </span>
+            </motion.div>
 
             {/* Main headline */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -64,17 +66,9 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.19 }}
-                className="text-3xl md:text-4xl font-bold tracking-tight leading-tight flex flex-wrap gap-x-3 items-baseline"
+                className="text-[#e8e7f0] text-3xl md:text-4xl font-bold tracking-tight leading-tight"
               >
-                <span className="relative inline-block text-[#e8e7f0]">
-                  AI systems
-                  <span className="absolute -bottom-0.5 left-0 w-full h-[2.5px] bg-gradient-to-r from-[#7c6af7] to-[#a89af9] rounded-full" />
-                </span>
-                <span className="text-[#3a3a52]">&amp;</span>
-                <span className="relative inline-block text-[#e8e7f0]">
-                  ML models
-                  <span className="absolute -bottom-0.5 left-0 w-full h-[2.5px] bg-gradient-to-r from-[#7c6af7] to-[#a89af9] rounded-full" />
-                </span>
+                AI systems &amp; ML models
               </motion.p>
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
