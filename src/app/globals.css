@@ -28,6 +28,79 @@ body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Light Theme Mode */
+body.light, [data-theme="light"] {
+  --bg: #f8f8fc;
+  --bg-2: #f0f0f7;
+  --bg-3: #e6e6f2;
+  --border: #e0e0ee;
+  --border-2: #d4d4e6;
+  --text: #12121e;
+  --muted: #56556e;
+  --subtle: #8a89a0;
+  --accent: #6d58f5;
+  --accent-2: #7c6af7;
+  --accent-3: #9585ff;
+}
+
+body.light {
+  background-color: #f8f8fc !important;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px) !important;
+  color: #12121e !important;
+}
+
+body.light [class*="bg-[#080810]"],
+body.light [class*="bg-[#0b0b14]"],
+body.light [class*="bg-[#0d0d12]"] {
+  background-color: #f8f8fc !important;
+}
+
+body.light [class*="bg-[#101018]"],
+body.light [class*="bg-[#111118]"],
+body.light [class*="bg-[#12121c]"] {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+body.light [class*="bg-[#181824]"],
+body.light [class*="bg-[#1e1e2e]"],
+body.light [class*="bg-[#1e1e30]"] {
+  background-color: #f0f0f8 !important;
+}
+
+body.light [class*="border-[#1e1e30]"],
+body.light [class*="border-[#2a2a3a]"],
+body.light [class*="border-[#2a2a3e]"],
+body.light [class*="border-[#252538]"],
+body.light [class*="border-[#222234]"] {
+  border-color: #e2e2ee !important;
+}
+
+body.light [class*="text-[#e8e7f0]"],
+body.light [class*="text-[#f0eff6]"],
+body.light [class*="text-[#c8c7d8]"] {
+  color: #12121e !important;
+}
+
+body.light [class*="text-[#8b8aa0]"],
+body.light [class*="text-[#7a798e]"] {
+  color: #58576e !important;
+}
+
+body.light [class*="text-[#3a3a52]"] {
+  color: #8c8ba2 !important;
+}
+
+body.light .text-white {
+  color: #0c0c14 !important;
+}
+
+body.light nav {
+  background-color: rgba(248, 248, 252, 0.85) !important;
+  border-color: #e2e2ee !important;
 }
 
 /* Scrollbar */
