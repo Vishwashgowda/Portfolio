@@ -87,7 +87,11 @@ export default function CoffeeCup() {
     } catch {}
   };
 
+  const isDraggingRef = React.useRef(false);
+
   const handleInteraction = () => {
+    if (isDraggingRef.current) return;
+
     if (!isBrewed) {
       playBrewSound(false);
       setIsBrewed(true);
@@ -116,8 +120,21 @@ export default function CoffeeCup() {
   };
 
   return (
-    /* Placed comfortably on the RIGHT margin */
-    <div className="fixed top-64 sm:top-72 right-4 sm:right-7 lg:right-11 z-30 flex flex-col items-center select-none">
+    /* Movable Draggable Pixel Coffee Brewer (Desktop & Mobile) */
+    <motion.div
+      drag
+      dragMomentum={false}
+      onDragStart={() => {
+        isDraggingRef.current = true;
+      }}
+      onDragEnd={() => {
+        setTimeout(() => {
+          isDraggingRef.current = false;
+        }, 150);
+      }}
+      whileDrag={{ scale: 1.1, cursor: "grabbing" }}
+      className="fixed top-64 sm:top-72 right-4 sm:right-7 lg:right-11 z-40 flex flex-col items-center select-none cursor-grab active:cursor-grabbing touch-none group"
+    >
       {/* Floating Reaction Toast Bubble */}
       <AnimatePresence>
         {reaction && (
@@ -137,13 +154,11 @@ export default function CoffeeCup() {
         )}
       </AnimatePresence>
 
-      {/* Interactive Pixel Coffee Brewer (Directly on canvas, no box container) */}
-      <motion.button
+      {/* Interactive Pixel Coffee Brewer */}
+      <div
         onClick={handleInteraction}
-        whileHover={{ scale: 1.12 }}
-        whileTap={{ scale: 0.92 }}
-        className="flex flex-col items-center gap-1.5 cursor-pointer focus:outline-none group"
-        title={isBrewed ? "Take a sip" : "Click to brew fresh coffee"}
+        className="flex flex-col items-center gap-1.5 focus:outline-none"
+        title={isBrewed ? "Take a sip (or drag anywhere)" : "Click to brew (or drag anywhere)"}
         aria-label="Interactive pixel coffee brewer"
       >
         {/* Pixel Art Coffee Cup Container */}
@@ -515,7 +530,7 @@ export default function CoffeeCup() {
             ? "Finished!"
             : "Take a sip"}
         </span>
-      </motion.button>
-    </div>
+      </div>
+    </motion.div>
   );
 }
