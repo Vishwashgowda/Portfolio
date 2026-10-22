@@ -27,18 +27,18 @@ export default function Achievements() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="group flex flex-col gap-3 rounded-xl border border-[#2a2a3a] bg-[#111118] p-5 hover:border-[#7c6af7]/30 transition-colors"
+              className="group flex flex-col gap-3 rounded-2xl cyber-card p-5 hover:border-cyan-400/40 transition-all"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#7c6af7]/10 border border-[#7c6af7]/20 flex items-center justify-center shrink-0 mt-0.5">
-                  <Award size={14} className="text-[#7c6af7]" />
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center shrink-0 mt-0.5 text-cyan-400">
+                  <Award size={15} />
                 </div>
                 {item.link && (
                   <a
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#4a4a5a] hover:text-[#7c6af7] transition-colors shrink-0"
+                    className="text-[#8b92a5] hover:text-cyan-400 transition-colors shrink-0"
                     aria-label={`View credential for ${item.title}`}
                   >
                     <ExternalLink size={14} />
@@ -47,16 +47,16 @@ export default function Achievements() {
               </div>
 
               <div>
-                <p className="text-[#f0eff6] text-sm font-medium leading-snug">
+                <p className="text-white text-sm font-semibold leading-snug">
                   {item.title}
                 </p>
-                <p className="text-[#7c6af7] text-xs mt-1">{item.issuer}</p>
+                <p className="text-indigo-400 font-mono text-xs mt-1">{item.issuer}</p>
               </div>
 
               <div className="flex items-center justify-between mt-auto pt-1">
-                <span className="text-xs font-mono text-[#4a4a5a]">{item.date}</span>
+                <span className="text-xs font-mono text-[#8b92a5]">{item.date}</span>
                 {item.credentialId && (
-                  <span className="text-[10px] font-mono text-[#4a4a5a] truncate max-w-[140px]">
+                  <span className="text-[10px] font-mono text-[#8b92a5] truncate max-w-[140px]">
                     ID: {item.credentialId}
                   </span>
                 )}

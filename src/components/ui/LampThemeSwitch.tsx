@@ -96,7 +96,7 @@ export default function LampThemeSwitch() {
 
   return (
     <>
-      {/* Expanding radial blast of light transition effect */}
+      {/* Expanding radial blast transition effect */}
       <AnimatePresence>
         {flash && (
           <motion.div
@@ -111,99 +111,153 @@ export default function LampThemeSwitch() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className={`fixed inset-0 pointer-events-none z-50 ${
-              isLight ? "bg-amber-100" : "bg-[#080810]"
+              isLight ? "bg-white/95" : "bg-[#07080c]"
             }`}
           />
         )}
       </AnimatePresence>
 
       {/* Hanging Lamp Fixture — Top right margin */}
-      <div className="fixed top-0 right-6 sm:right-12 lg:right-20 z-40 flex flex-col items-center select-none">
-        {/* Hanging wire from ceiling */}
-        <div className="w-[1.5px] h-12 bg-gradient-to-b from-neutral-500 to-neutral-400" />
+      <div className="fixed top-0 right-5 sm:right-8 lg:right-12 z-40 flex flex-col items-center select-none">
+        {/* Delicate suspension wire from ceiling */}
+        <div className="w-[1px] h-8 bg-gradient-to-b from-neutral-600 via-neutral-400 to-neutral-500" />
 
-        {/* Brass socket cap */}
-        <div className="w-5 h-3.5 rounded-t-sm bg-gradient-to-r from-amber-700 via-amber-500 to-amber-800 shadow-sm" />
+        {/* Pixel-Art Brushed Metal Socket Cap */}
+        <div className="w-3.5 h-2 bg-gradient-to-r from-zinc-600 via-zinc-400 to-zinc-700 shadow-xs" />
 
-        {/* The Lightbulb */}
+        {/* The Pixel Lightbulb */}
         <motion.div
           onClick={toggleTheme}
-          whileHover={{ scale: 1.05 }}
+          whileHover={{ scale: 1.12 }}
+          whileTap={{ scale: 0.94 }}
           className="relative cursor-pointer group flex flex-col items-center"
-          title={isLight ? "Pull to turn off light (Dark mode)" : "Pull to ignite light (Light mode)"}
+          title={isLight ? "Switch to Dark mode" : "Switch to Light mode"}
         >
-          {/* Bulb glass body */}
-          <div
-            className={`relative w-8 h-10 rounded-b-full rounded-t-lg transition-all duration-500 flex items-center justify-center ${
-              isLight
-                ? "bg-amber-100 shadow-[0_0_40px_16px_rgba(251,191,36,0.6)] border-2 border-amber-300"
-                : "bg-white/10 border border-white/20 shadow-[0_0_10px_rgba(255,255,255,0.05)] hover:border-amber-400/60"
-            }`}
-          >
-            {/* Filament inside bulb */}
-            <svg viewBox="0 0 24 24" className="w-5 h-5">
-              <path
-                d="M9 12 L11 8 L13 8 L15 12"
-                stroke={isLight ? "#f59e0b" : "#71717a"}
-                strokeWidth="1.8"
-                fill="none"
-                className="transition-colors duration-300"
+          {/* Pixel Bulb Graphic (16x16 with crisp edges) */}
+          <div className="relative w-8 h-8 flex items-center justify-center">
+            {/* Ambient Warm Golden Glow when turned on */}
+            {isLight && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1.2 }}
+                className="absolute inset-0 bg-gradient-to-b from-amber-400/35 via-yellow-300/20 to-transparent blur-md rounded-full pointer-events-none animate-pulse"
               />
-              <circle
-                cx="12"
-                cy="8"
-                r="1.8"
-                fill={isLight ? "#fbbf24" : "#52525b"}
-                className={isLight ? "animate-pulse" : ""}
+            )}
+
+            <svg
+              viewBox="0 0 16 16"
+              className="w-7 h-7 drop-shadow-md transition-transform"
+              style={{ shapeRendering: "crispEdges" }}
+            >
+              {/* Pixel Light Rays when turned on */}
+              {isLight && (
+                <>
+                  <rect x="1" y="2" width="1" height="1" fill="#facc15" />
+                  <rect x="14" y="2" width="1" height="1" fill="#facc15" />
+                  <rect x="0" y="6" width="1" height="1" fill="#f59e0b" />
+                  <rect x="15" y="6" width="1" height="1" fill="#f59e0b" />
+                  <rect x="1" y="10" width="1" height="1" fill="#facc15" />
+                  <rect x="14" y="10" width="1" height="1" fill="#facc15" />
+                </>
+              )}
+
+              {/* Socket Connector (y=2 to 3) */}
+              <rect x="6" y="2" width="4" height="2" fill="#71717a" />
+
+              {/* Bulb Glass Outer Rows */}
+              <rect
+                x="5"
+                y="4"
+                width="6"
+                height="1"
+                fill={isLight ? "#fef08a" : "#3f3f46"}
+              />
+              <rect
+                x="4"
+                y="5"
+                width="8"
+                height="4"
+                fill={isLight ? "#fef9c3" : "#27272a"}
+              />
+              <rect
+                x="5"
+                y="9"
+                width="6"
+                height="1"
+                fill={isLight ? "#fde047" : "#3f3f46"}
+              />
+              <rect
+                x="6"
+                y="10"
+                width="4"
+                height="1"
+                fill={isLight ? "#eab308" : "#27272a"}
+              />
+
+              {/* Pixel Filament Core (y=6-7) */}
+              {isLight ? (
+                <>
+                  <rect x="7" y="6" width="2" height="1" fill="#f59e0b" />
+                  <rect x="7" y="7" width="2" height="1" fill="#dc2626" />
+                </>
+              ) : (
+                <rect x="7" y="6" width="2" height="2" fill="#52525b" />
+              )}
+
+              {/* Glass Pixel Highlight */}
+              <rect
+                x="5"
+                y="5"
+                width="1"
+                height="2"
+                fill={isLight ? "#ffffff" : "#52525b"}
+                opacity="0.8"
               />
             </svg>
-
-            {/* Ambient light cone cast downwards when turned on */}
-            {isLight && (
-              <div className="absolute top-8 w-36 h-48 bg-gradient-to-b from-amber-300/30 via-amber-200/5 to-transparent -z-10 pointer-events-none blur-md rounded-full" />
-            )}
           </div>
 
           {/* Hanging Pull-Chain */}
           <motion.div
             animate={
               isPulling
-                ? { y: [0, 18, 0], rotate: [0, -6, 4, 0] }
+                ? { y: [0, 14, 0], rotate: [0, -5, 3, 0] }
                 : { y: 0, rotate: 0 }
             }
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="flex flex-col items-center mt-0.5 cursor-pointer"
+            className="flex flex-col items-center cursor-pointer"
           >
             {/* Beaded chain */}
-            <div className="flex flex-col items-center gap-[3px] py-1">
-              {[0, 1, 2, 3, 4, 5].map((b) => (
+            <div className="flex flex-col items-center gap-[2px] py-0.5">
+              {[0, 1, 2, 3].map((b) => (
                 <div
                   key={b}
-                  className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-700 shadow-xs"
+                  className="w-1.5 h-1.5 bg-gradient-to-r from-zinc-500 via-zinc-300 to-zinc-600 rounded-none shadow-2xs"
+                  style={{ imageRendering: "pixelated" }}
                 />
               ))}
             </div>
 
-            {/* Brass teardrop pull handle */}
+            {/* Teardrop pixel pull handle */}
             <div
-              className={`w-3.5 h-4.5 rounded-b-full rounded-t-sm transition-all duration-300 shadow-md ${
+              className={`w-2.5 h-3.5 transition-all duration-300 shadow-sm ${
                 isLight
-                  ? "bg-gradient-to-b from-amber-400 to-amber-600 scale-105"
-                  : "bg-gradient-to-b from-neutral-400 to-neutral-600 group-hover:from-amber-500 group-hover:to-amber-700"
+                  ? "bg-gradient-to-b from-amber-300 to-amber-500 scale-105"
+                  : "bg-gradient-to-b from-neutral-500 to-neutral-700 group-hover:from-cyan-400 group-hover:to-cyan-600"
               }`}
             />
           </motion.div>
         </motion.div>
 
-        {/* Text prompt below cord */}
+        {/* Minimalist Micro Mode Indicator (Floating directly on background, no box) */}
         <button
           onClick={toggleTheme}
-          className="mt-2 text-[10px] font-mono tracking-wider uppercase px-2.5 py-0.5 rounded border border-[#2a2a3e] bg-[#111118] text-[#8b8aa0] hover:text-[#e8e7f0] hover:border-amber-400/50 transition-all cursor-pointer backdrop-blur flex items-center gap-1.5 shadow-sm"
+          className="mt-1.5 text-[9px] font-mono tracking-wider px-2 py-0.5 rounded-full border border-white/[0.1] bg-[#0d0f16]/80 text-[#8b92a5] hover:text-white hover:border-cyan-400/50 transition-all cursor-pointer flex items-center gap-1 shadow-xs"
+          title="Toggle light / dark mode"
         >
-          <span className={isLight ? "text-amber-500 font-bold" : "text-[#7a798e]"}>
-            {isLight ? "☀" : "💡"}
+          <span className={isLight ? "text-amber-500 font-bold" : "text-cyan-400"}>
+            {isLight ? "☀" : "🌙"}
           </span>
-          <span>{isLight ? "lights off" : "fire light"}</span>
+          <span className="uppercase">{isLight ? "dark" : "light"}</span>
         </button>
       </div>
     </>

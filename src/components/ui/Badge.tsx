@@ -8,8 +8,8 @@ export default function Badge({ children, variant = "default" }: BadgeProps) {
     <span
       className={`inline-block text-xs font-mono px-2.5 py-0.5 rounded-full border ${
         variant === "accent"
-          ? "border-[#7c6af7]/50 bg-[#7c6af7]/10 text-[#a89af9]"
-          : "border-[#2a2a3a] bg-[#1a1a24] text-[#8b8aa0]"
+          ? "border-indigo-500/40 bg-indigo-500/10 text-cyan-400"
+          : "border-white/[0.08] bg-[#07080c]/60 text-[#8b92a5]"
       }`}
     >
       {children}

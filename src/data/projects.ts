@@ -59,8 +59,8 @@ export const projects: Project[] = [
       "Reducing hallucinations required systematic evaluation — 120 test cases were authored to identify failure modes and guide iterative prompt and retrieval improvements.",
     results:
       "Improved Top-1 accuracy from 16.67% → 41.67%. Reduced hallucination rate from 65.55% → 44.72% vs. standard RAG.",
-    github: "https://github.com/Vishwashgowda",
-    status: "private",
+    github: "https://github.com/Vishwashgowda/agro-veritas-coffee-disease-diagnosis-rag",
+    status: "live",
     category: "rag",
     featured: true,
   },
@@ -83,8 +83,8 @@ export const projects: Project[] = [
       "Cleanly isolating the expression region without introducing artifacts across diverse lighting and pose conditions required adaptive masking and extensive edge-case testing.",
     results:
       "95.35% accuracy on JAFFE dataset. Generalization tested on WIDER-Face across challenging edge cases.",
-    github: "https://github.com/Vishwashgowda",
-    status: "private",
+    github: "https://github.com/Vishwashgowda/FacePaint-Localized-Transfer-on-Facial-Expressions",
+    status: "live",
     category: "computer-vision",
     featured: true,
   },

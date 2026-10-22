@@ -10,12 +10,14 @@ import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
 import LampThemeSwitch from "@/components/ui/LampThemeSwitch";
 import AskAIModal from "@/components/ui/AskAIModal";
-import LeftMarginVisualizer from "@/components/ui/LeftMarginVisualizer";
+import SpotlightTracker from "@/components/ui/SpotlightTracker";
+import CoffeeCup from "@/components/ui/CoffeeCup";
 
 export default function Home() {
   return (
     <>
-      <LeftMarginVisualizer />
+      <SpotlightTracker />
+      <CoffeeCup />
       <LampThemeSwitch />
       <Navbar />
       <main className="relative z-10">

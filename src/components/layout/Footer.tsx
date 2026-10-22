@@ -12,9 +12,9 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="border-t border-[#2a2a3a] py-10 px-6">
+    <footer className="border-t border-white/[0.08] py-10 px-6">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="font-mono text-[#4a4a5a] text-sm">
+        <p className="font-mono text-[#8b92a5] text-sm">
           &copy; {year ?? "2025"} {personal.name}. Built with Next.js &amp; Tailwind.
         </p>
         <div className="flex items-center gap-5">
@@ -22,7 +22,7 @@ export default function Footer() {
             href={personal.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#4a4a5a] hover:text-[#f0eff6] transition-colors"
+            className="text-[#8b92a5] hover:text-white transition-colors"
             aria-label="GitHub"
           >
             <GitHubIcon size={18} />
@@ -31,14 +31,14 @@ export default function Footer() {
             href={personal.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#4a4a5a] hover:text-[#f0eff6] transition-colors"
+            className="text-[#8b92a5] hover:text-white transition-colors"
             aria-label="LinkedIn"
           >
             <LinkedInIcon size={18} />
           </a>
           <a
             href={`mailto:${personal.email}`}
-            className="text-[#4a4a5a] hover:text-[#f0eff6] transition-colors"
+            className="text-[#8b92a5] hover:text-white transition-colors"
             aria-label="Email"
           >
             <Mail size={18} />

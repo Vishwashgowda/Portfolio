@@ -109,22 +109,22 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
             transition={{ duration: 0.18 }}
-            className="w-full max-w-lg rounded-2xl bg-[#111118] border border-[#2a2a3e] shadow-2xl overflow-hidden"
+            className="w-full max-w-lg rounded-2xl bg-[#121319] border border-[#232530] shadow-2xl overflow-hidden"
           >
             {/* Input bar */}
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#1e1e30]">
-              <Search size={16} className="text-[#7a798e]" />
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#232530]">
+              <Search size={16} className="text-[#9c9991]" />
               <input
                 autoFocus
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or search..."
-                className="w-full bg-transparent text-sm text-[#e8e7f0] placeholder-[#7a798e] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#f4f3ef] placeholder-[#9c9991] focus:outline-none"
               />
               <button
                 onClick={onClose}
-                className="text-[#7a798e] hover:text-[#e8e7f0] p-1 rounded"
+                className="text-[#9c9991] hover:text-[#f4f3ef] p-1 rounded"
               >
                 <X size={15} />
               </button>
@@ -133,13 +133,13 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
             {/* Results list */}
             <div className="max-h-80 overflow-y-auto p-2">
               {filteredItems.length === 0 ? (
-                <div className="p-6 text-center text-xs font-mono text-[#7a798e]">
+                <div className="p-6 text-center text-xs font-mono text-[#9c9991]">
                   No matching commands found.
                 </div>
               ) : (
                 filteredItems.map((group) => (
                   <div key={group.category} className="mb-2">
-                    <p className="px-3 py-1.5 text-[10px] font-mono text-[#7a798e] uppercase tracking-wider">
+                    <p className="px-3 py-1.5 text-[10px] font-mono text-[#9c9991] uppercase tracking-wider">
                       {group.category}
                     </p>
                     {group.items.map((item, idx) => {
@@ -151,11 +151,11 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                             item.action();
                             onClose();
                           }}
-                          className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-[#1a1a28] text-left transition-colors cursor-pointer group"
+                          className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-[#181922] text-left transition-colors cursor-pointer group"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <Icon size={14} className="text-[#7c6af7] shrink-0" />
-                            <span className="text-sm text-[#e8e7f0] group-hover:text-[#a89af9]">
+                            <Icon size={14} className="text-cyan-400 shrink-0" />
+                            <span className="text-sm text-white group-hover:text-cyan-300">
                               {item.label}
                             </span>
                           </div>

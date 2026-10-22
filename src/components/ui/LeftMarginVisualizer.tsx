@@ -29,11 +29,13 @@ export default function LeftMarginVisualizer() {
         return (
           <div
             key={i}
-            className="h-[2px] rounded-full transition-all duration-300"
+            className={`h-[2px] rounded-full transition-all duration-300 ${
+              isActive
+                ? "bg-cyan-400 shadow-[0_0_8px_#06b6d4] opacity-95"
+                : "bg-slate-300 dark:bg-[#1c202e] opacity-60 dark:opacity-35"
+            }`}
             style={{
               width: `${width}px`,
-              backgroundColor: isActive ? "#a89af9" : "#1e1e30",
-              opacity: isActive ? 0.9 : 0.35,
             }}
           />
         );

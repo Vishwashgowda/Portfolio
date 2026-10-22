@@ -20,16 +20,16 @@ export default function SectionHeading({ label, title, subtitle, align = "left" 
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.4 }}
-          className="text-[#7c6af7] text-xs font-mono uppercase tracking-widest mb-3"
+          className="text-cyan-400 text-xs font-mono uppercase tracking-widest mb-3 flex items-center gap-1.5"
         >
-          {label}
+          <span>{label}</span>
         </motion.p>
       )}
       <motion.h2
         initial={{ opacity: 0, y: 14 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.5, delay: 0.05 }}
-        className="text-3xl md:text-4xl font-bold text-[#f0eff6] tracking-tight"
+        className="text-3xl md:text-4xl font-extrabold text-white tracking-tight"
       >
         {title}
       </motion.h2>
@@ -38,7 +38,7 @@ export default function SectionHeading({ label, title, subtitle, align = "left" 
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.4, delay: 0.12 }}
-          className="mt-3 text-[#8b8aa0] text-base max-w-xl"
+          className="mt-3 text-[#8b92a5] text-base max-w-xl"
         >
           {subtitle}
         </motion.p>
@@ -48,7 +48,7 @@ export default function SectionHeading({ label, title, subtitle, align = "left" 
         animate={isInView ? { scaleX: 1 } : {}}
         transition={{ duration: 0.5, delay: 0.2 }}
         style={{ originX: align === "center" ? 0.5 : 0 }}
-        className="mt-4 h-px w-12 bg-[#7c6af7]"
+        className="mt-4 h-[2px] w-14 bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.4)]"
       />
     </div>
   );

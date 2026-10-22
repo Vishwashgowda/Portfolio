@@ -12,7 +12,7 @@ export default function Contact() {
 
   const links = [
     {
-      Icon: () => <Mail size={16} className="text-[#7c6af7]" />,
+      Icon: () => <Mail size={16} className="text-cyan-400" />,
       label: "Email",
       value: personal.email,
       href: `mailto:${personal.email}`,
@@ -35,7 +35,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-24 px-6 bg-[#0d0d12]">
+    <section id="contact" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
           label="// contact"
@@ -55,14 +55,14 @@ export default function Contact() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="flex items-center gap-4 rounded-xl border border-[#2a2a3a] bg-[#111118] px-5 py-4 hover:border-[#7c6af7]/40 hover:bg-[#111120] transition-all group"
+                className="cyber-card flex items-center gap-4 rounded-2xl px-5 py-4 group transition-all"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#1a1a24] border border-[#2a2a3a] flex items-center justify-center shrink-0 text-[#7c6af7] group-hover:border-[#7c6af7]/40 transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center shrink-0 text-cyan-400 group-hover:border-cyan-400/50 group-hover:scale-105 transition-all">
                   <Icon />
                 </div>
                 <div>
-                  <p className="text-xs font-mono text-[#4a4a5a]">{label}</p>
-                  <p className="text-[#c8c7d8] text-sm">{value}</p>
+                  <p className="text-xs font-mono text-[#4e5569]">{label}</p>
+                  <p className="text-[#f1f3f9] text-sm font-medium">{value}</p>
                 </div>
               </motion.a>
             ))}
@@ -73,16 +73,16 @@ export default function Contact() {
             initial={{ opacity: 0, y: 24 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="rounded-xl border border-[#2a2a3a] bg-[#111118] p-7 flex flex-col justify-between gap-6"
+            className="cyber-card rounded-2xl p-7 flex flex-col justify-between gap-6"
           >
             <div>
-              <div className="w-10 h-10 rounded-lg bg-[#7c6af7]/10 border border-[#7c6af7]/30 flex items-center justify-center mb-4">
-                <Send size={16} className="text-[#7c6af7]" />
+              <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-4 text-cyan-400 shadow-[0_0_15px_-3px_rgba(6,182,212,0.3)]">
+                <Send size={18} />
               </div>
-              <p className="text-[#f0eff6] font-medium mb-2">
+              <p className="text-white font-semibold text-base mb-2">
                 Let&apos;s work together
               </p>
-              <p className="text-[#8b8aa0] text-sm leading-relaxed">
+              <p className="text-[#8b92a5] text-sm leading-relaxed">
                 Whether it&apos;s an internship opportunity, a research
                 collaboration, or just an interesting technical conversation —
                 I&apos;d love to hear from you.
@@ -90,9 +90,9 @@ export default function Contact() {
             </div>
             <a
               href={`mailto:${personal.email}`}
-              className="flex items-center justify-center gap-2 bg-[#7c6af7] hover:bg-[#6a58e0] text-white text-sm font-medium px-5 py-3 rounded-lg transition-colors"
+              className="flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:shadow-[0_0_35px_rgba(6,182,212,0.5)] cursor-pointer"
             >
-              <Mail size={14} />
+              <Mail size={15} />
               Send me an email
             </a>
           </motion.div>

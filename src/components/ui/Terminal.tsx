@@ -17,8 +17,17 @@ const COMMANDS: Record<string, () => string[]> = {
     "│  skills     →  Tech stack            │",
     "│  projects   →  Featured projects     │",
     "│  contact    →  Get in touch          │",
+    "│  coffee     →  Fresh Coffee stats   │",
     "│  clear      →  Clear terminal        │",
     "└──────────────────────────────────────┘",
+  ],
+  coffee: () => [
+    "┌─ Fresh Brewed Coffee ───────────────────────┐",
+    "│  Origin: Chikmagalur & Coorg Arabica/Robusta│",
+    "│  Method: Fresh Drip Filter Brew             │",
+    "│  Status: Freshly Brewed · 68°C              │",
+    "│  Effect: 100% Neural Network Focus Fuel ☕   │",
+    "└─────────────────────────────────────────────┘",
   ],
   about: () => [
     `> ${personal.displayName} — ${personal.headline}`,
@@ -66,11 +75,13 @@ export default function Terminal() {
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [historyIdx, setHistoryIdx] = useState(-1);
-  const endRef = useRef<HTMLDivElement>(null);
+  const outputContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (outputContainerRef.current && lines.length > 1) {
+      outputContainerRef.current.scrollTop = outputContainerRef.current.scrollHeight;
+    }
   }, [lines]);
 
   const run = (cmd: string) => {
@@ -128,19 +139,22 @@ export default function Terminal() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.8 }}
-      className="w-full rounded-xl border border-[#1e1e30] bg-[#101018] shadow-2xl overflow-hidden font-mono text-sm"
+      className="cyber-card w-full rounded-2xl overflow-hidden font-mono text-sm border border-white/[0.08]"
       onClick={() => inputRef.current?.focus()}
     >
       {/* Title bar */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-[#1e1e30] bg-[#151522]">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.07] bg-[#07080c]/60 backdrop-blur-md">
         <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
         <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
         <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 text-[#8b8aa0] text-xs">vishwas@portfolio ~ bash</span>
+        <span className="ml-3 text-[#8b92a5] text-xs">vishwas@neural-lab ~ bash</span>
       </div>
 
       {/* Output */}
-      <div className="p-4 h-64 overflow-y-auto space-y-1 scrollbar-thin scrollbar-thumb-[#2a2a3a]">
+      <div
+        ref={outputContainerRef}
+        className="p-4 h-64 overflow-y-auto space-y-1 scrollbar-thin scrollbar-thumb-white/10"
+      >
         <AnimatePresence initial={false}>
           {lines.map((line, i) => (
             <motion.div
@@ -149,22 +163,21 @@ export default function Terminal() {
               animate={{ opacity: 1 }}
               className={
                 line.type === "input"
-                  ? "text-[#7c6af7]"
+                  ? "text-cyan-300 font-medium"
                   : line.type === "error"
-                  ? "text-[#f87171]"
-                  : "text-[#c8c7d8]"
+                  ? "text-rose-400"
+                  : "text-[#c8d0e7]"
               }
             >
               {line.content || "\u00A0"}
             </motion.div>
           ))}
         </AnimatePresence>
-        <div ref={endRef} />
       </div>
 
       {/* Input */}
-      <div className="flex items-center gap-2 px-4 py-3 border-t border-[#2a2a3a]">
-        <span className="text-[#7c6af7] shrink-0">$</span>
+      <div className="flex items-center gap-2 px-4 py-3 border-t border-white/[0.07] bg-[#07080c]/40">
+        <span className="text-cyan-400 shrink-0 font-bold">$</span>
         <input
           ref={inputRef}
           value={input}
@@ -172,11 +185,11 @@ export default function Terminal() {
           onKeyDown={handleKey}
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 bg-transparent text-[#f0eff6] outline-none caret-[#7c6af7] placeholder:text-[#4a4a5a]"
-          placeholder="type a command..."
+          className="flex-1 bg-transparent text-white outline-none caret-cyan-400 placeholder:text-[#4e5569]"
+          placeholder="type a command... (e.g. help, skills, projects)"
           aria-label="Terminal input"
         />
-        <span className="w-2 h-4 bg-[#7c6af7] animate-pulse opacity-70" />
+        <span className="w-2 h-4 bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse" />
       </div>
     </motion.div>
   );

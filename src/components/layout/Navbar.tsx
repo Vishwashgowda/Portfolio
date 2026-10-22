@@ -19,6 +19,14 @@ export default function Navbar() {
   const [active, setActive] = useState("");
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    }
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -49,23 +57,26 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#080810]/90 backdrop-blur-md border-b border-[#1e1e30]/80"
+          ? "bg-[#07080c]/80 backdrop-blur-xl border-b border-white/[0.08]"
           : "bg-transparent"
       }`}
     >
       <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Wordmark */}
+        {/* Wordmark with custom V emblem */}
         <a
           href="#"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="font-mono font-bold text-[#f0eff6] tracking-tight text-base hover:text-[#7c6af7] transition-colors"
+          className="group font-mono font-bold text-[#f1f3f9] tracking-tight text-base hover:text-cyan-400 transition-colors flex items-center gap-2.5"
           aria-label="Home"
         >
-          {personal.name}
-          <span className="text-[#7c6af7]">.</span>
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500/20 via-[#07080c] to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center font-bold text-sm text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.3)] group-hover:border-cyan-300 group-hover:scale-105 transition-all">
+            V
+          </div>
+          <span>{personal.name}</span>
+          <span className="text-cyan-400">.</span>
         </a>
 
         {/* Desktop nav */}
@@ -76,15 +87,15 @@ export default function Navbar() {
               onClick={() => handleNav(l.href)}
               className={`text-sm transition-colors relative py-1 ${
                 active === l.href
-                  ? "text-[#f0eff6]"
-                  : "text-[#8b8aa0] hover:text-[#f0eff6]"
+                  ? "text-white font-medium"
+                  : "text-[#8b92a5] hover:text-white"
               }`}
             >
               {l.label}
               {active === l.href && (
                 <motion.span
                   layoutId="nav-indicator"
-                  className="absolute -bottom-0.5 left-0 right-0 h-px bg-[#7c6af7]"
+                  className="absolute -bottom-0.5 left-0 right-0 h-px bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
                 />
               )}
             </button>
@@ -93,7 +104,7 @@ export default function Navbar() {
             href={personal.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-lg border border-[#7c6af7]/50 text-[#a89af9] hover:bg-[#7c6af7]/10 transition-colors"
+            className="flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-lg border border-indigo-500/40 text-indigo-300 hover:text-white hover:border-cyan-400 hover:bg-indigo-500/15 transition-all shadow-[0_0_15px_-3px_rgba(99,102,241,0.25)]"
           >
             <FileText size={14} />
             Resume
@@ -102,7 +113,7 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden text-[#8b8aa0] hover:text-[#f0eff6] transition-colors"
+          className="md:hidden text-[#8b92a5] hover:text-white transition-colors"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
         >
@@ -117,14 +128,14 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-[#1e1e30] bg-[#080810]/95 backdrop-blur-md overflow-hidden"
+            className="md:hidden border-t border-white/[0.08] bg-[#07080c]/95 backdrop-blur-xl overflow-hidden"
           >
             <div className="flex flex-col px-6 py-4 gap-4">
               {navLinks.map((l) => (
                 <button
                   key={l.href}
                   onClick={() => handleNav(l.href)}
-                  className="text-left text-[#8b8aa0] hover:text-[#f0eff6] transition-colors text-sm py-1"
+                  className="text-left text-[#8b92a5] hover:text-white transition-colors text-sm py-1"
                 >
                   {l.label}
                 </button>
@@ -133,7 +144,7 @@ export default function Navbar() {
                 href={personal.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm font-medium text-[#a89af9] py-1"
+                className="flex items-center gap-1.5 text-sm font-medium text-cyan-400 py-1"
                 onClick={() => setOpen(false)}
               >
                 <FileText size={14} />
