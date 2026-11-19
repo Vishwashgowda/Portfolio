@@ -1,26 +1,34 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/config";
 
-const spaceGrotesk = Space_Grotesk({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-instrument",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-editorial",
+  display: "swap",
+  weight: "400",
+  style: ["italic"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -59,10 +67,32 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
-      <body className="antialiased" style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Inline script: apply theme before first paint to avoid flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function(){
+  try {
+    var t = localStorage.getItem('theme');
+    var isLight = t !== 'dark';
+    document.documentElement.classList.add(isLight ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+  } catch(e) {
+    document.documentElement.classList.add('light');
+    document.documentElement.setAttribute('data-theme','light');
+  }
+})();
+            `.trim(),
+          }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

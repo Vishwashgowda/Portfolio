@@ -10,7 +10,7 @@ export interface Project {
   results?: string;
   github?: string;
   demo?: string;
-  category: "ai-ml" | "computer-vision" | "rag" | "analytics" | "web";
+  category: "ai-ml" | "computer-vision" | "rag" | "analytics" | "web" | "backend";
   featured: boolean;
   status: "live" | "private" | "wip";
 }
@@ -36,9 +36,35 @@ export const projects: Project[] = [
       "Robust player association through occlusion required a custom tracking algorithm. Test scenarios were written against real match footage to catch pipeline-level bugs before deployment.",
     results:
       "Hit@1 57.4% · Hit@3 85.3% · Hit@5 93.3% · mAP 36.8 on the CVPR volleyball group-activity benchmark.",
+    github: "https://github.com/yashkumar0410/GRITSENSE",
     status: "wip",
     category: "computer-vision",
     featured: true,
+  },
+  {
+    id: "loanflow",
+    title: "LoanFlow",
+    tagline: "Enterprise Loan Orchestration Platform.",
+    description:
+      "An API-led, event-driven banking loan processing ecosystem built using MuleSoft, RabbitMQ and PostgreSQL, orchestrating application intake, document verification, credit assessment, explainable loan decisions and applicant notifications.",
+    myRole:
+      "Owned loan-notification-proc: notification processing, asynchronous message consumption, RabbitMQ integration, loan decision event handling, SMTP email integration, notification templates, DataWeave transformations, notification delivery status, and error handling with retry mechanisms.",
+    techStack: ["MuleSoft", "RabbitMQ", "PostgreSQL", "Java 17", "DataWeave", "REST APIs"],
+    features: [
+      "Five MuleSoft applications (Experience, Process, System APIs)",
+      "Asynchronous messaging via RabbitMQ queues (loan.verify.q, loan.score.q, loan.decision.q)",
+      "PostgreSQL persistence with transactional outbox pattern",
+      "Explainable loan decisions and applicant notifications",
+      "MUnit testing and APIkit-based RAML contracts",
+    ],
+    challenges:
+      "Coordinating reliable asynchronous hand-offs across five Mule applications required careful queue routing, dead-letter handling, and transactional outbox consistency.",
+    results:
+      "Cognizant NPN Hackathon · Use Case 22 · Enterprise Backend Engineering.",
+    github: "https://github.com/Aritraghoshdastidar/Use_Case_22_Banking_Loan_Application_Processing",
+    status: "private",
+    category: "backend",
+    featured: false,
   },
   {
     id: "agro-veritas",

@@ -1,72 +1,62 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import { experience } from "@/data/experience";
+import SectionIntro from "@/components/ui/SectionIntro";
+import Reveal from "@/components/ui/Reveal";
 
 export default function Experience() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
-    <section id="experience" className="py-10 px-6">
-      <div className="max-w-2xl mx-auto">
-        <motion.h2
-          ref={ref}
-          initial={{ opacity: 0, y: 12 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="text-lg font-semibold text-white mb-6 flex items-center gap-2"
-        >
-          <span className="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_8px_#6366f1]" />
-          <span>Experience</span>
-        </motion.h2>
+    <section id="experience" className="section scroll-mt-24">
+      <div className="shell">
+        <SectionIntro
+          index="02"
+          eyebrow="Experience & Leadership"
+          title={
+            <>
+              Experience <span className="serif">&amp; leadership.</span>
+            </>
+          }
+          aside={<span className="eyebrow">{experience.length} roles · 2025 — 2026</span>}
+        />
 
-        <div className="flex flex-col gap-4">
-          {experience.map((item, i) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="cyber-card rounded-2xl p-5 sm:p-6 transition-all"
-            >
-              <div className="flex flex-col gap-1.5">
-                {/* Role */}
-                <h3 className="font-semibold text-white text-[15px]">
-                  {item.role}
-                </h3>
-
-                {/* Organization & Dates */}
-                <p className="text-xs font-mono text-[#8b92a5]">
-                  <span className="text-indigo-400 font-medium">{item.organization}</span>
-                  {" · "}
-                  <span>
-                    {item.startDate} — {item.current ? "Present" : item.endDate}
+        <div className="mt-14 border-t border-edge-strong/70 lg:mt-20">
+          {experience.map((item, index) => (
+            <Reveal key={item.id} delay={index * 0.06}>
+              <article className="group grid gap-5 border-b border-edge py-9 transition-colors duration-300 hover:bg-brand/[0.025] md:grid-cols-[64px_1fr_190px] md:gap-10 md:py-11">
+                <div className="flex items-center gap-3 md:block">
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-brand">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                </p>
+                </div>
 
-                {/* Description */}
-                {item.description && item.description.length > 0 && (
-                  <p className="text-xs text-[#8b92a5] leading-relaxed mt-1.5">
-                    {item.description.join(" ")}
+                <div>
+                  <h3 className="display max-w-[30rem] text-[1.7rem] leading-[1.15] text-ink sm:text-[2rem]">
+                    {item.role}
+                  </h3>
+                  <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+                    {item.organization}
                   </p>
-                )}
 
-                {/* Tech tags */}
-                {item.technologies && item.technologies.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-2.5">
-                    {item.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#07080c]/60 text-[#8b92a5] border border-white/[0.06]"
-                      >
-                        {t}
-                      </span>
+                  <ul className="mt-6 flex max-w-[38rem] flex-col gap-2.5">
+                    {item.description.map((desc, i) => (
+                      <li key={i} className="flex gap-3 text-[0.88rem] leading-[1.8] text-body">
+                        <span className="mt-[0.7rem] h-px w-3 shrink-0 bg-brand/70" aria-hidden="true" />
+                        <span>{desc}</span>
+                      </li>
                     ))}
-                  </div>
-                )}
-              </div>
-            </motion.div>
+                  </ul>
+
+                  {item.technologies && item.technologies.length > 0 && (
+                    <p className="mt-5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-subtle">
+                      {item.technologies.join("  /  ")}
+                    </p>
+                  )}
+                </div>
+
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-subtle md:text-right">
+                  {item.startDate} — {item.current ? "Present" : item.endDate}
+                </p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

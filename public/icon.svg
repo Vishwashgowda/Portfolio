@@ -1,23 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="6" fill="#0d1b2e"/>
   <defs>
-    <linearGradient id="vGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="35%" stop-color="#38bdf8" />
-      <stop offset="70%" stop-color="#6366f1" />
-      <stop offset="100%" stop-color="#4f46e5" />
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee" />
-      <stop offset="100%" stop-color="#4f46e5" />
+    <linearGradient id="g" x1="3" y1="7" x2="29" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f4ff"/>
+      <stop offset="45%" stop-color="#9aaac8"/>
+      <stop offset="100%" stop-color="#d0d8ee"/>
     </linearGradient>
   </defs>
-  <!-- Background circle in deep titanium -->
-  <circle cx="32" cy="32" r="30" fill="#07080c" stroke="url(#ringGrad)" stroke-width="2" />
-  <!-- Inner subtle cyan ring -->
-  <circle cx="32" cy="32" r="26" fill="none" stroke="#22d3ee" stroke-width="0.8" opacity="0.3" />
-  <!-- Stylized Geometric V Monogram -->
-  <path d="M 18 20 L 25.5 20 L 32 39.5 L 38.5 20 L 46 20 L 35.5 45.5 L 28.5 45.5 Z" fill="url(#vGrad)" />
-  <!-- Neural / Intelligence node spark at apex -->
-  <circle cx="32" cy="45.5" r="2.5" fill="#ffffff" />
-  <circle cx="32" cy="45.5" r="5" fill="#22d3ee" opacity="0.6" />
+
+  <!--
+    VH monogram: V left side, right leg of V becomes left leg of H.
+    V: left arm 3,7 → 15,25 → 21,13 (tip of V is at bottom-centre, right leg merges with H)
+    H: left col at x=17..21, crossbar, right col at x=23..27
+  -->
+
+  <!-- V left arm -->
+  <polygon points="3,7 7,7 16,22 12,22" fill="url(#g)"/>
+
+  <!-- V right arm / H left column (shared) -->
+  <polygon points="13,22 17,22 29,7 25,7" fill="url(#g)"/>
+
+  <!-- H right column -->
+  <rect x="25" y="7" width="4" height="18" fill="url(#g)"/>
+
+  <!-- H crossbar -->
+  <rect x="17" y="14.5" width="12" height="3" fill="url(#g)"/>
 </svg>

@@ -5,40 +5,42 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Programming Languages",
-    skills: ["Python", "C", "C++", "SQL"],
-  },
-  {
-    category: "AI & Machine Learning",
+    category: "AI & Generative AI",
     skills: [
-      "PyTorch",
-      "YOLOv8",
-      "BlazePose",
-      "Graph Attention Networks",
+      "Generative AI",
+      "LLM Integration",
+      "AI API Integration",
       "LangChain",
-      "FAISS",
-      "Ollama",
+      "Prompt Engineering",
       "RAG Pipelines",
     ],
   },
   {
-    category: "Computer Vision",
-    skills: ["OpenCV", "MTCNN", "MediaPipe", "Deep Learning", "PIL / Pillow"],
+    category: "Computer Vision & ML",
+    skills: [
+      "Computer Vision",
+      "OpenCV",
+      "PyTorch",
+      "Machine Learning",
+      "Pose Estimation",
+      "Object Detection",
+      "YOLOv8",
+    ],
   },
   {
-    category: "Databases & Cloud",
-    skills: ["MySQL", "MongoDB", "Apache Spark", "Apache Kafka", "AWS EC2", "AWS VPC"],
+    category: "Languages",
+    skills: ["Python", "Java", "C++", "SQL"],
   },
   {
-    category: "Systems & Tooling",
-    skills: ["Linux CLI", "Git", "GitHub", "Docker", "Kubernetes", "Debugging", "Root Cause Analysis"],
+    category: "Backend & APIs",
+    skills: ["MuleSoft", "REST APIs", "DataWeave", "APIkit", "FastAPI"],
   },
   {
-    category: "Web Technologies",
-    skills: ["HTML", "CSS", "React", "Flask", "Streamlit"],
+    category: "Databases & Messaging",
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "RabbitMQ"],
   },
   {
-    category: "Software Engineering",
-    skills: ["SDLC", "OOP Concepts", "Design Patterns", "Test Case Design", "Code Review", "Bug Reporting"],
+    category: "Tools & Infra",
+    skills: ["Git", "GitHub", "Docker", "Linux", "Maven", "AWS"],
   },
 ];

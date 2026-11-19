@@ -1,67 +1,60 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { achievements } from "@/data/achievements";
-import SectionHeading from "@/components/ui/SectionHeading";
-import { Award, ExternalLink } from "lucide-react";
+import SectionIntro from "@/components/ui/SectionIntro";
+import Reveal from "@/components/ui/Reveal";
 
 export default function Achievements() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-
-  if (achievements.length === 0) return null;
+  if (!achievements || achievements.length === 0) return null;
 
   return (
-    <section id="achievements" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          label="// certifications"
-          title="Certifications & Achievements"
-          subtitle="Courses, certifications, and programs I've completed."
+    <section id="certifications" className="section scroll-mt-24">
+      <div className="shell">
+        <SectionIntro
+          index="—"
+          eyebrow="Certifications & Accreditations"
+          title={
+            <>
+              Certifications<span className="serif">.</span>
+            </>
+          }
+          aside={null}
         />
 
-        <div ref={ref} className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {achievements.map((item, i) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="group flex flex-col gap-3 rounded-2xl cyber-card p-5 hover:border-cyan-400/40 transition-all"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center shrink-0 mt-0.5 text-cyan-400">
-                  <Award size={15} />
+        <div className="mt-12 border-t border-edge lg:mt-16">
+          {achievements.map((item, index) => (
+            <Reveal key={item.id} delay={index * 0.035}>
+              <div className="group grid gap-3 border-b border-edge py-6 md:grid-cols-[48px_1fr_auto] md:items-start md:gap-8">
+                <span className="font-mono text-[9.5px] tracking-[0.18em] text-subtle">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-[1.05rem] font-normal leading-snug tracking-tight text-ink">
+                      {item.title}
+                    </h3>
+                    {item.link && (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-subtle transition-colors hover:text-brand"
+                        title="Verify credential"
+                      >
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                  </div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                    {item.issuer}
+                    {item.credentialId && (
+                      <span className="text-subtle"> · ID {item.credentialId}</span>
+                    )}
+                  </p>
                 </div>
-                {item.link && (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#8b92a5] hover:text-cyan-400 transition-colors shrink-0"
-                    aria-label={`View credential for ${item.title}`}
-                  >
-                    <ExternalLink size={14} />
-                  </a>
-                )}
               </div>
-
-              <div>
-                <p className="text-white text-sm font-semibold leading-snug">
-                  {item.title}
-                </p>
-                <p className="text-indigo-400 font-mono text-xs mt-1">{item.issuer}</p>
-              </div>
-
-              <div className="flex items-center justify-between mt-auto pt-1">
-                <span className="text-xs font-mono text-[#8b92a5]">{item.date}</span>
-                {item.credentialId && (
-                  <span className="text-[10px] font-mono text-[#8b92a5] truncate max-w-[140px]">
-                    ID: {item.credentialId}
-                  </span>
-                )}
-              </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

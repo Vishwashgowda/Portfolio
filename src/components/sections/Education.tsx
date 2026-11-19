@@ -1,73 +1,67 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import { education } from "@/data/education";
+import SectionIntro from "@/components/ui/SectionIntro";
+import Reveal from "@/components/ui/Reveal";
 
 export default function Education() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
-    <section id="education" className="py-6 px-6">
-      <div className="max-w-2xl mx-auto">
-        <motion.h2
-          ref={ref}
-          initial={{ opacity: 0, y: 12 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="text-lg font-semibold text-white mb-6 flex items-center gap-2"
-        >
-          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-          <span>Education</span>
-        </motion.h2>
+    <section id="education" className="section scroll-mt-24">
+      <div className="shell">
+        <SectionIntro
+          index="03"
+          eyebrow="Academic background"
+          title={
+            <>
+              Education <span className="serif">&amp; foundations.</span>
+            </>
+          }
+          aside={<span className="eyebrow">Bengaluru, India</span>}
+        />
 
-        <div className="flex flex-col gap-4">
-          {education.map((edu, i) => (
-            <motion.div
-              key={edu.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="cyber-card rounded-2xl p-5 sm:p-6 transition-all"
-            >
-              <div className="flex flex-col gap-1.5">
-                {/* Degree */}
-                <h3 className="font-semibold text-white text-[15px]">
-                  {edu.degree ? `${edu.degree} in ${edu.specialization}` : edu.specialization}
-                </h3>
+        <div className="mt-14 flex flex-col gap-12 lg:mt-20">
+          {education.map((edu) => (
+            <Reveal key={edu.id}>
+              <article className="border-t border-edge-strong/70 pt-8">
+                <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
+                  <div>
+                    <p className="inline-block rounded-sm bg-brand px-4 py-1.5 font-display text-[1rem] font-bold uppercase tracking-[0.1em] text-white">
+                      {edu.institution}
+                    </p>
 
-                {/* Institution & Dates */}
-                <p className="text-xs font-mono text-[#8b92a5]">
-                  <span className="text-cyan-400 font-medium">{edu.institution}</span>
-                  {" · "}
-                  <span>
-                    {edu.startDate} — {edu.current ? "Present" : edu.endDate}
-                  </span>
-                  {edu.current && (
-                    <span className="text-emerald-400 font-medium"> · Expected {edu.endDate}</span>
-                  )}
-                </p>
+                    <h3 className="display mt-5 max-w-[30rem] text-[clamp(1.4rem,2.8vw,2rem)] leading-[1.2] text-ink">
+                      {edu.degree} in <span className="serif">{edu.specialization}</span>
+                    </h3>
 
-                {/* Description or details */}
-                <p className="text-xs text-[#8b92a5] leading-relaxed mt-1.5">
-                  Pursuing studies in Computer Science with a strong emphasis on Artificial Intelligence, Machine Learning systems, Data Structures, and Software Architecture.
-                </p>
-
-                {/* Coursework */}
-                {edu.coursework && edu.coursework.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-2.5">
-                    {edu.coursework.map((c) => (
-                      <span
-                        key={c}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#07080c]/60 text-[#8b92a5] border border-white/[0.06]"
-                      >
-                        {c}
-                      </span>
-                    ))}
+                    <p className="mt-6 font-mono text-[9px] uppercase leading-[2] tracking-[0.16em] text-muted">
+                      {edu.startDate} — {edu.current ? `Expected ${edu.endDate}` : edu.endDate}
+                    </p>
                   </div>
-                )}
-              </div>
-            </motion.div>
+
+                  <div>
+                    <div className="flex items-center justify-between border-b border-edge pb-3">
+                      <p className="eyebrow">Relevant coursework</p>
+                      <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-subtle">
+                        {String(edu.coursework?.length ?? 0).padStart(2, "0")} modules
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                      {edu.coursework?.map((course, i) => (
+                        <div
+                          key={course}
+                          className="flex items-baseline gap-3 border-b border-edge py-3 last:border-b-0"
+                        >
+                          <span className="font-mono text-[8px] tracking-[0.14em] text-subtle">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="text-[0.82rem] leading-snug text-ink">{course}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,28 +1,23 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { applyTheme, isLightTheme, readPreferredTheme } from "@/lib/theme";
 
 export default function LampThemeSwitch() {
-  const [isLight, setIsLight] = useState(false);
+  const [isLight, setIsLight] = useState(true);
   const [isPulling, setIsPulling] = useState(false);
   const [flash, setFlash] = useState(false);
   const [clickPos, setClickPos] = useState({ x: 0, y: 0 });
 
   // Sync with current theme on mount
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const isLightMode =
-      saved === "light" ||
-      (!saved && window.matchMedia("(prefers-color-scheme: light)").matches);
+    const isLightMode = readPreferredTheme();
 
     setIsLight(isLightMode);
-    document.documentElement.classList.toggle("light", isLightMode);
-    document.body.classList.toggle("light", isLightMode);
-    document.documentElement.setAttribute("data-theme", isLightMode ? "light" : "dark");
+    applyTheme(isLightMode, false);
 
     const handleThemeChange = () => {
-      const active = document.documentElement.classList.contains("light");
-      setIsLight(active);
+      setIsLight(isLightTheme());
     };
 
     window.addEventListener("theme-change", handleThemeChange);
@@ -83,12 +78,7 @@ export default function LampThemeSwitch() {
     playSwitchSound(nextState);
     setIsLight(nextState);
 
-    // Apply to DOM immediately
-    document.documentElement.classList.toggle("light", nextState);
-    document.body.classList.toggle("light", nextState);
-    document.documentElement.setAttribute("data-theme", nextState ? "light" : "dark");
-    localStorage.setItem("theme", nextState ? "light" : "dark");
-    window.dispatchEvent(new Event("theme-change"));
+    applyTheme(nextState);
 
     setTimeout(() => setIsPulling(false), 300);
     setTimeout(() => setFlash(false), 550);
@@ -111,27 +101,36 @@ export default function LampThemeSwitch() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className={`fixed inset-0 pointer-events-none z-50 ${
-              isLight ? "bg-white/95" : "bg-[#07080c]"
+              isLight ? "bg-[#f7f6ef]/95" : "bg-[#0a0d07]"
             }`}
           />
         )}
       </AnimatePresence>
 
-      {/* Hanging Lamp Fixture — Top right margin */}
-      <div className="fixed top-0 right-5 sm:right-8 lg:right-12 z-40 flex flex-col items-center select-none">
-        {/* Delicate suspension wire from ceiling */}
-        <div className="w-[1px] h-8 bg-gradient-to-b from-neutral-600 via-neutral-400 to-neutral-500" />
+      {/* Hanging Lamp Fixture — part of the right-hand visual rail */}
+      <div className="fixed right-5 top-[86px] z-40 hidden select-none flex-col items-center lg:flex xl:right-[72px]">
+        {/* Delicate suspension wire from the header */}
+        <div className="h-9 w-px bg-gradient-to-b from-transparent via-[#a9b0a0] to-[#a9b0a0]" />
 
-        {/* Pixel-Art Brushed Metal Socket Cap */}
-        <div className="w-3.5 h-2 bg-gradient-to-r from-zinc-600 via-zinc-400 to-zinc-700 shadow-xs" />
+        {/* Pixel socket cap */}
+        <div className="h-2 w-3.5 bg-gradient-to-r from-[#8d9484] via-[#e6e4d8] to-[#8d9484]" />
 
         {/* The Pixel Lightbulb */}
         <motion.div
           onClick={toggleTheme}
           whileHover={{ scale: 1.12 }}
           whileTap={{ scale: 0.94 }}
-          className="relative cursor-pointer group flex flex-col items-center"
+          className="group relative flex cursor-pointer flex-col items-center rounded focus:outline-none focus-visible:ring-1 focus-visible:ring-brand"
           title={isLight ? "Switch to Dark mode" : "Switch to Light mode"}
+          role="button"
+          tabIndex={0}
+          aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              toggleTheme(event as unknown as React.MouseEvent);
+            }
+          }}
         >
           {/* Pixel Bulb Graphic (16x16 with crisp edges) */}
           <div className="relative w-8 h-8 flex items-center justify-center">
@@ -140,7 +139,7 @@ export default function LampThemeSwitch() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1.2 }}
-                className="absolute inset-0 bg-gradient-to-b from-amber-400/35 via-yellow-300/20 to-transparent blur-md rounded-full pointer-events-none animate-pulse"
+                className="absolute inset-0 rounded-full bg-gradient-to-b from-[#9ccf9e]/45 via-[#4a7a4b]/25 to-transparent blur-md pointer-events-none"
               />
             )}
 
@@ -152,17 +151,17 @@ export default function LampThemeSwitch() {
               {/* Pixel Light Rays when turned on */}
               {isLight && (
                 <>
-                  <rect x="1" y="2" width="1" height="1" fill="#facc15" />
-                  <rect x="14" y="2" width="1" height="1" fill="#facc15" />
-                  <rect x="0" y="6" width="1" height="1" fill="#f59e0b" />
-                  <rect x="15" y="6" width="1" height="1" fill="#f59e0b" />
-                  <rect x="1" y="10" width="1" height="1" fill="#facc15" />
-                  <rect x="14" y="10" width="1" height="1" fill="#facc15" />
+                  <rect x="1" y="2" width="1" height="1" fill="#cfe0c0" />
+                  <rect x="14" y="2" width="1" height="1" fill="#cfe0c0" />
+                  <rect x="0" y="6" width="1" height="1" fill="#a9c79c" />
+                  <rect x="15" y="6" width="1" height="1" fill="#a9c79c" />
+                  <rect x="1" y="10" width="1" height="1" fill="#cfe0c0" />
+                  <rect x="14" y="10" width="1" height="1" fill="#cfe0c0" />
                 </>
               )}
 
               {/* Socket Connector (y=2 to 3) */}
-              <rect x="6" y="2" width="4" height="2" fill="#71717a" />
+              <rect x="6" y="2" width="4" height="2" fill="#a9b0a0" />
 
               {/* Bulb Glass Outer Rows */}
               <rect
@@ -170,38 +169,38 @@ export default function LampThemeSwitch() {
                 y="4"
                 width="6"
                 height="1"
-                fill={isLight ? "#fef08a" : "#3f3f46"}
+                fill={isLight ? "#f7f8ee" : "#31486a"}
               />
               <rect
                 x="4"
                 y="5"
                 width="8"
                 height="4"
-                fill={isLight ? "#fef9c3" : "#27272a"}
+                fill={isLight ? "#eef3e2" : "#22344f"}
               />
               <rect
                 x="5"
                 y="9"
                 width="6"
                 height="1"
-                fill={isLight ? "#fde047" : "#3f3f46"}
+                fill={isLight ? "#cfdcbf" : "#31486a"}
               />
               <rect
                 x="6"
                 y="10"
                 width="4"
                 height="1"
-                fill={isLight ? "#eab308" : "#27272a"}
+                fill={isLight ? "#a9c79c" : "#22344f"}
               />
 
               {/* Pixel Filament Core (y=6-7) */}
               {isLight ? (
                 <>
-                  <rect x="7" y="6" width="2" height="1" fill="#f59e0b" />
-                  <rect x="7" y="7" width="2" height="1" fill="#dc2626" />
+                  <rect x="7" y="6" width="2" height="1" fill="#a9c79c" />
+                  <rect x="7" y="7" width="2" height="1" fill="#4a7a4b" />
                 </>
               ) : (
-                <rect x="7" y="6" width="2" height="2" fill="#52525b" />
+                <rect x="7" y="6" width="2" height="2" fill="#47638b" />
               )}
 
               {/* Glass Pixel Highlight */}
@@ -210,7 +209,7 @@ export default function LampThemeSwitch() {
                 y="5"
                 width="1"
                 height="2"
-                fill={isLight ? "#ffffff" : "#52525b"}
+                fill={isLight ? "#ffffff" : "#47638b"}
                 opacity="0.8"
               />
             </svg>
@@ -231,7 +230,7 @@ export default function LampThemeSwitch() {
               {[0, 1, 2, 3].map((b) => (
                 <div
                   key={b}
-                  className="w-1.5 h-1.5 bg-gradient-to-r from-zinc-500 via-zinc-300 to-zinc-600 rounded-none shadow-2xs"
+                  className="h-1.5 w-1.5 rounded-none bg-gradient-to-r from-[#8d9484] via-[#dcdccf] to-[#8d9484]"
                   style={{ imageRendering: "pixelated" }}
                 />
               ))}
@@ -241,24 +240,14 @@ export default function LampThemeSwitch() {
             <div
               className={`w-2.5 h-3.5 transition-all duration-300 shadow-sm ${
                 isLight
-                  ? "bg-gradient-to-b from-amber-300 to-amber-500 scale-105"
-                  : "bg-gradient-to-b from-neutral-500 to-neutral-700 group-hover:from-cyan-400 group-hover:to-cyan-600"
+                  ? "scale-105 bg-gradient-to-b from-[#cfe0c0] to-[#4a7a4b]"
+                  : "bg-gradient-to-b from-[#8d9484] to-[#4a5343] group-hover:from-[#9ccf9e] group-hover:to-[#4a7a4b]"
               }`}
             />
           </motion.div>
         </motion.div>
 
-        {/* Minimalist Micro Mode Indicator (Floating directly on background, no box) */}
-        <button
-          onClick={toggleTheme}
-          className="mt-1.5 text-[9px] font-mono tracking-wider px-2 py-0.5 rounded-full border border-white/[0.1] bg-[#0d0f16]/80 text-[#8b92a5] hover:text-white hover:border-cyan-400/50 transition-all cursor-pointer flex items-center gap-1 shadow-xs"
-          title="Toggle light / dark mode"
-        >
-          <span className={isLight ? "text-amber-500 font-bold" : "text-cyan-400"}>
-            {isLight ? "☀" : "🌙"}
-          </span>
-          <span className="uppercase">{isLight ? "dark" : "light"}</span>
-        </button>
+
       </div>
     </>
   );

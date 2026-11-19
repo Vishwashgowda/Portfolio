@@ -1,52 +1,58 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import { personal } from "@/data/personal";
+import SectionIntro from "@/components/ui/SectionIntro";
+import Reveal from "@/components/ui/Reveal";
 
 export default function About() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const facts = [
+    { label: "Location", value: personal.location },
+    { label: "Interests", value: "API-Led Integration, Backend Engineering, Generative AI Applications, Computer Vision" },
+    { label: "Exploring", value: "Enterprise Integration, Distributed Systems, AI API Integration and Scalable Software Architecture" },
+  ];
 
   return (
-    <section id="about" className="py-10 px-6">
-      <div className="max-w-2xl mx-auto">
-        <motion.h2
-          ref={ref}
-          initial={{ opacity: 0, y: 12 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="text-lg font-semibold text-white mb-6 flex items-center gap-2"
-        >
-          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-          <span>About</span>
-        </motion.h2>
+    <section id="about" className="section scroll-mt-24">
+      <div className="shell">
+        <SectionIntro
+          index="01"
+          eyebrow="Background"
+          title={
+            <>
+              A little <span className="serif">about me.</span>
+            </>
+          }
+          aside={<span className="eyebrow">Who / How / Why</span>}
+        />
 
-        <div className="flex flex-col gap-4 text-sm text-[#8b92a5] leading-relaxed">
-          {personal.about.map((p, idx) => (
-            <motion.p
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-            >
-              {p}
-            </motion.p>
-          ))}
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <div className="flex flex-col gap-6">
+            {personal.about.map((paragraph, idx) => (
+              <Reveal key={idx} delay={idx * 0.06}>
+                <p
+                  className={
+                    idx === 0
+                      ? "max-w-[30rem] text-[1.25rem] leading-[1.6] text-ink"
+                      : "max-w-[30rem] text-[0.95rem] leading-[1.85] text-body"
+                  }
+                >
+                  {paragraph}
+                </p>
+              </Reveal>
+            ))}
+          </div>
 
-          {personal.currentlyLearning && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: 0.25 }}
-              className="mt-2 p-4 rounded-xl cyber-card border border-cyan-500/20 bg-cyan-500/5 flex items-start gap-3"
-            >
-              <span className="text-cyan-400 font-mono text-xs mt-0.5 animate-pulse">⚡</span>
-              <p className="text-xs text-[#8b92a5]">
-                <strong className="text-white font-medium">Currently exploring:</strong>{" "}
-                {personal.currentlyLearning}
-              </p>
-            </motion.div>
-          )}
+          <Reveal delay={0.1}>
+            <div className="flex flex-col gap-5">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col gap-1">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-subtle">
+                    {fact.label}
+                  </span>
+                  <span className="text-[0.85rem] leading-[1.6] text-ink">{fact.value}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

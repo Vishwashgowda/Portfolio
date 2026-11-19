@@ -1,48 +1,46 @@
 "use client";
-import { useState, useEffect } from "react";
-import { Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 import { personal } from "@/data/personal";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons/SocialIcons";
 
 export default function Footer() {
-  const [year, setYear] = useState<number | null>(null);
+  const [bengaluruTime, setBengaluruTime] = useState("");
+  const [year, setYear] = useState("");
 
   useEffect(() => {
-    setYear(new Date().getFullYear());
+    setYear(String(new Date().getFullYear()));
+
+    const updateTime = () => {
+      setBengaluruTime(
+        new Date().toLocaleTimeString("en-US", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        })
+      );
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 30000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
-    <footer className="border-t border-white/[0.08] py-10 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="font-mono text-[#8b92a5] text-sm">
-          &copy; {year ?? "2025"} {personal.name}. Built with Next.js &amp; Tailwind.
-        </p>
-        <div className="flex items-center gap-5">
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#8b92a5] hover:text-white transition-colors"
-            aria-label="GitHub"
-          >
-            <GitHubIcon size={18} />
-          </a>
-          <a
-            href={personal.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#8b92a5] hover:text-white transition-colors"
-            aria-label="LinkedIn"
-          >
-            <LinkedInIcon size={18} />
-          </a>
-          <a
-            href={`mailto:${personal.email}`}
-            className="text-[#8b92a5] hover:text-white transition-colors"
-            aria-label="Email"
-          >
-            <Mail size={18} />
-          </a>
+    <footer className="relative z-10 border-t border-edge">
+      <div className="shell py-6">
+        <div className="flex flex-col justify-between gap-3 font-mono text-[8px] uppercase tracking-[0.16em] text-subtle sm:flex-row sm:items-center">
+          <span>
+            © {year} {personal.name}
+          </span>
+          <span className="inline-flex items-center gap-3">
+            Bengaluru, IN
+            {bengaluruTime && (
+              <>
+                <span className="h-3 w-px bg-edge-strong/60" aria-hidden="true" />
+                {bengaluruTime} IST
+              </>
+            )}
+          </span>
         </div>
       </div>
     </footer>

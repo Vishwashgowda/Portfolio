@@ -1,9 +1,9 @@
 "use client";
 import React from "react";
-import { ArrowLeft, Download, ExternalLink } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 
 export default function ResumePage() {
-  const pdfUrl = "/resume%20vishwas.pdf";
+  const pdfUrl = "/resume_vishwas.pdf";
 
   const handleReturn = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -23,20 +23,20 @@ export default function ResumePage() {
   };
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-[#07080c] text-white overflow-hidden z-50">
+    <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#04070d] text-[#eef5ff]">
       {/* Top Bar Navigation */}
-      <header className="h-14 shrink-0 border-b border-white/[0.08] bg-[#0d0f16]/95 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between z-20">
+      <header className="z-20 flex h-16 shrink-0 items-center justify-between border-b border-white/10 bg-[#04070d]/95 px-4 backdrop-blur-md sm:px-8">
         <div className="flex items-center gap-3">
           <button
             onClick={handleReturn}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8b92a5] hover:text-cyan-300 transition-colors px-2.5 py-1.5 rounded-lg border border-white/[0.06] hover:border-cyan-400/40 bg-[#07080c] cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9db0cc] transition-colors hover:border-white/30 hover:text-white"
             title="Close this tab and return to the portfolio tab"
           >
             <ArrowLeft size={13} />
             <span>Return to Portfolio</span>
           </button>
-          <span className="hidden sm:inline text-xs font-mono text-[#4e5569]">/</span>
-          <span className="hidden sm:inline text-xs font-mono text-[#8b92a5]">
+          <span className="hidden font-mono text-[10px] text-[#47638b] sm:inline">/</span>
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-[#9db0cc] sm:inline">
             resume_vishwas.pdf
           </span>
         </div>
@@ -45,26 +45,17 @@ export default function ResumePage() {
           <a
             href={pdfUrl}
             download="Vishwas_H_Gowda_Resume.pdf"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 px-3.5 py-1.5 rounded-lg transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)] font-semibold cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-[#1a6ae6] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white transition-all hover:bg-[#2f8bff]"
           >
             <Download size={13} />
             <span>Download PDF</span>
           </a>
 
-          <a
-            href={pdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8b92a5] hover:text-white px-2.5 py-1.5 rounded-lg border border-white/[0.06] hover:border-white/20 transition-all"
-            title="Open raw PDF file"
-          >
-            <ExternalLink size={13} />
-          </a>
         </div>
       </header>
 
       {/* Embedded Full-Viewport PDF Viewer */}
-      <main className="flex-1 w-full h-[calc(100vh-3.5rem)] relative bg-[#1e2029]">
+      <main className="relative h-[calc(100vh-4rem)] w-full flex-1 bg-[#071427]">
         <object
           data={`${pdfUrl}#view=FitH`}
           type="application/pdf"

@@ -1,102 +1,164 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { personal } from "@/data/personal";
-import SectionHeading from "@/components/ui/SectionHeading";
-import { Mail, Send } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons/SocialIcons";
+import Reveal from "@/components/ui/Reveal";
 
 export default function Contact() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const [copied, setCopied] = useState(false);
 
-  const links = [
-    {
-      Icon: () => <Mail size={16} className="text-cyan-400" />,
-      label: "Email",
-      value: personal.email,
-      href: `mailto:${personal.email}`,
-      external: false,
-    },
-    {
-      Icon: () => <GitHubIcon size={16} />,
-      label: "GitHub",
-      value: "github.com/Vishwashgowda",
-      href: personal.github,
-      external: true,
-    },
-    {
-      Icon: () => <LinkedInIcon size={16} />,
-      label: "LinkedIn",
-      value: "linkedin.com/in/vishwashgowda",
-      href: personal.linkedin,
-      external: true,
-    },
-  ];
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${personal.email}`;
+    }
+  };
 
   return (
-    <section id="contact" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          label="// contact"
-          title="Get In Touch"
-          subtitle="Open to internships, research collaborations, and interesting projects. Feel free to reach out."
-        />
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden border-t border-edge">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_620px_at_78%_18%,rgba(122,164,110,0.18),transparent_66%),radial-gradient(600px_420px_at_8%_90%,rgba(158,190,144,0.16),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border border-edge/70"
+      />
 
-        <div ref={ref} className="mt-14 grid md:grid-cols-2 gap-8 max-w-3xl">
-          {/* Links */}
-          <div className="flex flex-col gap-4">
-            {links.map(({ Icon, label, value, href, external }, i) => (
-              <motion.a
-                key={label}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="cyber-card flex items-center gap-4 rounded-2xl px-5 py-4 group transition-all"
-              >
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center shrink-0 text-cyan-400 group-hover:border-cyan-400/50 group-hover:scale-105 transition-all">
-                  <Icon />
-                </div>
-                <div>
-                  <p className="text-xs font-mono text-[#4e5569]">{label}</p>
-                  <p className="text-[#f1f3f9] text-sm font-medium">{value}</p>
-                </div>
-              </motion.a>
-            ))}
+      <div className="shell relative py-[clamp(5rem,10vw,9rem)]">
+        <Reveal>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <span className="font-mono text-[10px] tracking-[0.16em] text-brand">06</span>
+              <span className="h-px w-12 bg-edge-strong/70" aria-hidden="true" />
+              <span className="eyebrow">Contact</span>
+            </div>
+            <span className="font-mono text-[8.5px] uppercase tracking-[0.18em] text-subtle">
+              Bengaluru, India · IST +5:30
+            </span>
           </div>
+        </Reveal>
 
-          {/* CTA card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="cyber-card rounded-2xl p-7 flex flex-col justify-between gap-6"
-          >
+        <Reveal delay={0.05}>
+          <h2 className="statement mt-12 max-w-[15ch] text-ink">
+            Let&apos;s build something <span className="serif text-brand">useful.</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className="mt-16 grid gap-12 border-t border-edge-strong/70 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             <div>
-              <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-4 text-cyan-400 shadow-[0_0_15px_-3px_rgba(6,182,212,0.3)]">
-                <Send size={18} />
+              <p className="eyebrow">Email</p>
+              <a
+                href={`mailto:${personal.email}`}
+                className="line-link mt-4 inline-flex max-w-full items-center gap-3 break-all font-display text-[clamp(1.15rem,2.5vw,1.85rem)] tracking-tight text-ink"
+              >
+                {personal.email}
+                <ArrowUpRight size={18} className="shrink-0 text-brand" />
+              </a>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
+                >
+                  {copied ? <Check size={11} className="text-brand" /> : <Copy size={11} />}
+                  {copied ? "Copied to clipboard" : "Copy address"}
+                </button>
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="inline-flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
+                >
+                  Open mail client
+                </a>
               </div>
-              <p className="text-white font-semibold text-base mb-2">
-                Let&apos;s work together
-              </p>
-              <p className="text-[#8b92a5] text-sm leading-relaxed">
-                Whether it&apos;s an internship opportunity, a research
-                collaboration, or just an interesting technical conversation —
-                I&apos;d love to hear from you.
+
+              <p className="mt-10 max-w-[27rem] text-[0.92rem] leading-[1.95] text-body">
+                Open to internships, research collaborations, and interesting projects. Whether
+                it&apos;s an opportunity, a collaboration, or just an interesting technical
+                conversation — I&apos;d love to hear from you.
               </p>
             </div>
+
+            <div className="grid gap-10 sm:grid-cols-2">
+              <div>
+                <p className="eyebrow">Elsewhere</p>
+                <div className="mt-4 border-t border-edge">
+                  {[
+                    { label: "GitHub", href: personal.github, external: true },
+                    { label: "LinkedIn", href: personal.linkedin, external: true },
+                    { label: "Résumé", href: personal.resume, external: false },
+                  ].map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
+                      className="group flex items-center justify-between border-b border-edge py-3.5 font-display text-[0.92rem] text-ink transition-colors hover:text-brand"
+                    >
+                      {link.label}
+                      <ArrowUpRight
+                        size={13}
+                        className="text-subtle transition-colors group-hover:text-brand"
+                      />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="eyebrow">Based in</p>
+                <div className="mt-4 border-t border-edge">
+                  <div className="border-b border-edge py-3.5">
+                    <p className="text-[0.86rem] text-ink">Bengaluru, Karnataka</p>
+                    <p className="mt-1 font-mono text-[7.5px] uppercase tracking-[0.14em] text-subtle">
+                      India · GMT +5:30
+                    </p>
+                  </div>
+                  <div className="border-b border-edge py-3.5">
+                    <p className="text-[0.86rem] text-ink">PES University</p>
+                    <p className="mt-1 font-mono text-[7.5px] uppercase tracking-[0.14em] text-subtle">
+                      B.Tech CSE · 2023 — 2027
+                    </p>
+                  </div>
+                  <div className="border-b border-edge py-3.5">
+                    <p className="inline-flex items-center gap-2 text-[0.86rem] text-ink">
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-40" />
+                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand" />
+                      </span>
+                      Open to opportunities
+                    </p>
+                    <p className="mt-1 font-mono text-[7.5px] uppercase tracking-[0.14em] text-subtle">
+                      Internships · research · collaboration
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.14}>
+          <div className="mt-20 flex flex-col gap-4 border-t border-edge pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-display text-[0.95rem] tracking-tight text-ink">{personal.name}</p>
             <a
-              href={`mailto:${personal.email}`}
-              className="flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:shadow-[0_0_35px_rgba(6,182,212,0.5)] cursor-pointer"
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="line-link font-mono text-[8px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink"
             >
-              <Mail size={15} />
-              Send me an email
+              Back to top
+              <span aria-hidden="true">↑</span>
             </a>
-          </motion.div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

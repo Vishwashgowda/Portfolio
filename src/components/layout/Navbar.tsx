@@ -1,8 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, FileText } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, FileText, Menu, Moon, Sun, X } from "lucide-react";
 import { personal } from "@/data/personal";
+import { applyTheme, isLightTheme, THEME_EVENT } from "@/lib/theme";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -17,32 +18,33 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [isLight, setIsLight] = useState(true);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      if ("scrollRestoration" in window.history) {
-        window.history.scrollRestoration = "manual";
-      }
-      if (!window.location.hash) {
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      }
-    }
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
+    setIsLight(isLightTheme());
+    const sync = () => setIsLight(isLightTheme());
+    window.addEventListener(THEME_EVENT, sync);
+    return () => window.removeEventListener(THEME_EVENT, sync);
+  }, []);
+
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
         });
       },
-      { rootMargin: "-40% 0px -55% 0px" }
+      { rootMargin: "-42% 0px -52% 0px" }
     );
-    navLinks.forEach((l) => {
-      const el = document.querySelector(l.href);
+    navLinks.forEach((link) => {
+      const el = document.querySelector(link.href);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
@@ -50,107 +52,129 @@ export default function Navbar() {
 
   const handleNav = (href: string) => {
     setOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#07080c]/80 backdrop-blur-xl border-b border-white/[0.08]"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open
+          ? "border-b border-edge bg-night/70 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Wordmark with custom V emblem */}
+      <div className="mx-auto flex h-[84px] w-full max-w-[1200px] items-center justify-between gap-6 px-[clamp(1.15rem,4vw,2.5rem)]">
         <a
-          href="#"
+          href="#home"
           onClick={(e) => {
             e.preventDefault();
+            setOpen(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="group font-mono font-bold text-[#f1f3f9] tracking-tight text-base hover:text-cyan-400 transition-colors flex items-center gap-2.5"
-          aria-label="Home"
+          className="group flex items-baseline leading-none"
+          aria-label={`${personal.name} — home`}
         >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500/20 via-[#07080c] to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center font-bold text-sm text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.3)] group-hover:border-cyan-300 group-hover:scale-105 transition-all">
-            V
-          </div>
-          <span>{personal.name}</span>
-          <span className="text-cyan-400">.</span>
+          <span className="font-display text-[0.96rem] font-semibold leading-none tracking-[-0.025em] text-ink transition-colors group-hover:text-brand">
+            Vishwas H Gowda
+          </span>
         </a>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-7">
-          {navLinks.map((l) => (
-            <button
-              key={l.href}
-              onClick={() => handleNav(l.href)}
-              className={`text-sm transition-colors relative py-1 ${
-                active === l.href
-                  ? "text-white font-medium"
-                  : "text-[#8b92a5] hover:text-white"
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-0.5 rounded-full border border-edge bg-night/50 p-1 backdrop-blur-xl lg:flex"
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNav(link.href);
+              }}
+              aria-current={active === link.href ? "true" : undefined}
+              className={`rounded-full px-3.5 py-2 font-display text-[10px] uppercase tracking-[0.14em] transition-all duration-300 ${
+                active === link.href
+                  ? "bg-ink/[0.08] text-ink"
+                  : "text-muted hover:bg-ink/[0.05] hover:text-ink"
               }`}
             >
-              {l.label}
-              {active === l.href && (
-                <motion.span
-                  layoutId="nav-indicator"
-                  className="absolute -bottom-0.5 left-0 right-0 h-px bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
-                />
-              )}
-            </button>
+              {link.label}
+            </a>
           ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
           <a
             href={personal.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-lg border border-indigo-500/40 text-indigo-300 hover:text-white hover:border-cyan-400 hover:bg-indigo-500/15 transition-all shadow-[0_0_15px_-3px_rgba(99,102,241,0.25)]"
+            className="hidden items-center gap-3 rounded-full border border-edge py-1.5 pl-4 pr-1.5 font-display text-[10px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-brand/60 sm:inline-flex"
           >
-            <FileText size={14} />
-            Resume
+            <FileText size={12} className="text-muted" />
+            <span>Resume</span>
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white">
+              <ArrowUpRight size={13} />
+            </span>
           </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-10 w-10 place-items-center rounded-full border border-edge text-ink transition-colors hover:border-brand/60 lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={16} /> : <Menu size={16} />}
+          </button>
         </div>
+      </div>
 
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-[#8b92a5] hover:text-white transition-colors"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </nav>
-
-      {/* Mobile drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-white/[0.08] bg-[#07080c]/95 backdrop-blur-xl overflow-hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-edge bg-night/95 backdrop-blur-2xl lg:hidden"
           >
-            <div className="flex flex-col px-6 py-4 gap-4">
-              {navLinks.map((l) => (
-                <button
-                  key={l.href}
-                  onClick={() => handleNav(l.href)}
-                  className="text-left text-[#8b92a5] hover:text-white transition-colors text-sm py-1"
+            <nav className="mx-auto w-full max-w-[1200px] px-[clamp(1.15rem,4vw,2.5rem)] py-5" aria-label="Mobile">
+              {navLinks.map((link, i) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(link.href);
+                  }}
+                  className="flex items-baseline justify-between border-b border-edge py-3.5 last:border-b-0"
                 >
-                  {l.label}
-                </button>
+                  <span className="font-display text-[1.7rem] font-normal tracking-tight text-ink">
+                    {link.label}
+                  </span>
+                  <span className="font-mono text-[9px] tracking-[0.16em] text-subtle">
+                    0{i + 1}
+                  </span>
+                </a>
               ))}
-              <a
-                href={personal.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm font-medium text-cyan-400 py-1"
-                onClick={() => setOpen(false)}
-              >
-                <FileText size={14} />
-                Resume
-              </a>
-            </div>
+
+              <div className="mt-5 flex items-center justify-between gap-3">
+                <a
+                  href={personal.resume}
+                  className="btn btn-primary flex-1 !rounded-full"
+                  onClick={() => setOpen(false)}
+                >
+                  <FileText size={13} />
+                  <span>Resume</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => applyTheme(!isLight)}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-edge text-muted transition-colors hover:border-brand hover:text-brand"
+                  aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+                >
+                  {isLight ? <Moon size={15} /> : <Sun size={15} />}
+                </button>
+              </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

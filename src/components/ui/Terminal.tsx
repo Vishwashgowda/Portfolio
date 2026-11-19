@@ -17,17 +17,8 @@ const COMMANDS: Record<string, () => string[]> = {
     "│  skills     →  Tech stack            │",
     "│  projects   →  Featured projects     │",
     "│  contact    →  Get in touch          │",
-    "│  coffee     →  Fresh Coffee stats   │",
     "│  clear      →  Clear terminal        │",
     "└──────────────────────────────────────┘",
-  ],
-  coffee: () => [
-    "┌─ Fresh Brewed Coffee ───────────────────────┐",
-    "│  Origin: Chikmagalur & Coorg Arabica/Robusta│",
-    "│  Method: Fresh Drip Filter Brew             │",
-    "│  Status: Freshly Brewed · 68°C              │",
-    "│  Effect: 100% Neural Network Focus Fuel ☕   │",
-    "└─────────────────────────────────────────────┘",
   ],
   about: () => [
     `> ${personal.displayName} — ${personal.headline}`,
@@ -50,10 +41,7 @@ const COMMANDS: Record<string, () => string[]> = {
   projects: () => [
     "> Featured projects",
     "",
-    ...projects.map(
-      (p, i) =>
-        `${i + 1}. ${p.title.padEnd(16)} ${p.tagline}`
-    ),
+    ...projects.map((p, i) => `${i + 1}. ${p.title.padEnd(16)} ${p.tagline}`),
     "",
     "All repos: github.com/Vishwashgowda",
   ],
@@ -67,6 +55,8 @@ const COMMANDS: Record<string, () => string[]> = {
     "Open to internships, collaborations & interesting problems.",
   ],
 };
+
+const QUICK_COMMANDS = ["about", "projects", "skills", "contact"];
 
 export default function Terminal() {
   const [lines, setLines] = useState<Line[]>([
@@ -136,38 +126,46 @@ export default function Terminal() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.8 }}
-      className="cyber-card w-full rounded-2xl overflow-hidden font-mono text-sm border border-white/[0.08]"
+      transition={{ duration: 0.6, delay: 0.5 }}
+      className="terminal w-full min-w-0 max-w-full"
       onClick={() => inputRef.current?.focus()}
     >
-      {/* Title bar */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.07] bg-[#07080c]/60 backdrop-blur-md">
-        <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-        <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
-        <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 text-[#8b92a5] text-xs">vishwas@neural-lab ~ bash</span>
+      {/* window chrome */}
+      <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.035] px-4 py-3">
+        <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+        <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+        <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+        <span className="ml-2 truncate font-mono text-[9.5px] tracking-[0.12em] text-[#8c9483]">
+          vishwas@neural-lab ~ bash
+        </span>
+        <span className="ml-auto hidden items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-[#7f8875] sm:inline-flex">
+          <span className="h-1 w-1 rounded-full bg-[#8fcf9b]" />
+          interactive
+        </span>
       </div>
 
-      {/* Output */}
+      {/* output */}
       <div
         ref={outputContainerRef}
-        className="p-4 h-64 overflow-y-auto space-y-1 scrollbar-thin scrollbar-thumb-white/10"
+        aria-live="polite"
+        className="terminal-body h-[280px] overflow-y-auto overflow-x-auto px-4 py-4 text-[11px] leading-[1.8] sm:h-[330px] sm:text-[11.5px]"
       >
         <AnimatePresence initial={false}>
           {lines.map((line, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className={
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18 }}
+              className={`whitespace-pre ${
                 line.type === "input"
-                  ? "text-cyan-300 font-medium"
+                  ? "mt-3 font-medium text-[#a7d8ae]"
                   : line.type === "error"
-                  ? "text-rose-400"
-                  : "text-[#c8d0e7]"
-              }
+                  ? "text-[#ff9aa8]"
+                  : "text-[#d3d8cb]"
+              }`}
             >
               {line.content || "\u00A0"}
             </motion.div>
@@ -175,9 +173,9 @@ export default function Terminal() {
         </AnimatePresence>
       </div>
 
-      {/* Input */}
-      <div className="flex items-center gap-2 px-4 py-3 border-t border-white/[0.07] bg-[#07080c]/40">
-        <span className="text-cyan-400 shrink-0 font-bold">$</span>
+      {/* input */}
+      <div className="flex items-center gap-2.5 border-t border-white/10 bg-white/[0.025] px-4 py-3">
+        <span className="shrink-0 font-mono text-[12px] font-medium text-[#8fcf9b]">❯</span>
         <input
           ref={inputRef}
           value={input}
@@ -185,11 +183,29 @@ export default function Terminal() {
           onKeyDown={handleKey}
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 bg-transparent text-white outline-none caret-cyan-400 placeholder:text-[#4e5569]"
-          placeholder="type a command... (e.g. help, skills, projects)"
+          className="min-w-0 flex-1 bg-transparent font-mono text-[11px] tracking-[0.02em] text-[#eef0e6] caret-[#8fcf9b] outline-none placeholder:text-[#6e7665] sm:text-[11.5px]"
+          placeholder="type a command… (help, skills, projects)"
           aria-label="Terminal input"
         />
-        <span className="w-2 h-4 bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse" />
+        <span className="caret h-3.5 w-[7px] shrink-0 bg-[#8fcf9b]" aria-hidden="true" />
+      </div>
+
+      {/* quick commands */}
+      <div className="flex flex-wrap gap-1.5 border-t border-white/[0.07] px-3 py-2.5">
+        {QUICK_COMMANDS.map((cmd) => (
+          <button
+            key={cmd}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              run(cmd);
+              inputRef.current?.focus();
+            }}
+            className="rounded border border-white/15 bg-white/[0.05] px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#b6bdaa] transition-colors hover:border-[#8fcf9b]/60 hover:text-white"
+          >
+            {cmd}
+          </button>
+        ))}
       </div>
     </motion.div>
   );

@@ -12,18 +12,6 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    id: "google-campus-ambassador",
-    role: "Google Campus Ambassador",
-    organization: "Google",
-    type: "leadership",
-    startDate: "2025",
-    endDate: "2026",
-    description: [
-      "Represented Google on campus and engaged the student community through tech-focused events.",
-      "Ran a workshop for the campus community as part of the Google Campus Ambassador program activities.",
-    ],
-  },
-  {
     id: "teaching-assistant-c",
     role: "Teaching Assistant — C Programming",
     organization: "PES University",
@@ -36,5 +24,17 @@ export const experience: ExperienceEntry[] = [
       "Led weekly doubt-clearing sessions, improving student comprehension and lab performance.",
     ],
     technologies: ["C", "Debugging"],
+  },
+  {
+    id: "google-campus-ambassador",
+    role: "Google Campus Ambassador",
+    organization: "Google",
+    type: "leadership",
+    startDate: "2025",
+    endDate: "2026",
+    description: [
+      "Represented Google on campus and engaged the student community through tech-focused events.",
+      "Ran a workshop for the campus community as part of the Google Campus Ambassador program activities.",
+    ],
   },
 ];

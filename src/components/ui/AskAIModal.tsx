@@ -13,8 +13,8 @@ export default function AskAIModal() {
   React.useEffect(() => {
     const checkTheme = () => {
       const isLightMode =
-        document.documentElement.classList.contains("light") ||
-        document.documentElement.getAttribute("data-theme") === "light";
+        document.documentElement.getAttribute("data-theme") !== "dark" &&
+        !document.documentElement.classList.contains("dark");
       setIsLight(isLightMode);
     };
 
@@ -48,7 +48,7 @@ export default function AskAIModal() {
   };
 
   return (
-    <div className="fixed bottom-6 right-5 sm:right-8 z-50 flex flex-col items-end select-none">
+    <div className="fixed bottom-5 right-4 z-50 flex select-none flex-col items-end sm:right-6">
       {/* Sleek Minimalist Ask AI Card (Clean 4-Squircle Layout) */}
       <AnimatePresence>
         {isOpen && (
@@ -57,10 +57,10 @@ export default function AskAIModal() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className={`mb-3 w-[330px] sm:w-[350px] p-5 rounded-2xl backdrop-blur-xl transition-all ${
+            className={`mb-3 w-[320px] rounded-2xl border p-5 backdrop-blur-2xl transition-all sm:w-[344px] ${
               isLight
-                ? "bg-white/95 border border-slate-200 shadow-[0_16px_50px_rgba(15,23,42,0.12)] text-slate-900"
-                : "bg-[#111217] border border-[#232530] shadow-[0_16px_50px_rgba(0,0,0,0.7)] text-white"
+                ? "border-edge bg-surface-solid/95 text-ink shadow-[0_20px_60px_-30px_rgba(20,26,14,0.45)]"
+                : "border-white/15 bg-[#0e110a]/95 text-[#eef0e6] shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
             }`}
           >
             {/* Close Button */}
@@ -68,8 +68,8 @@ export default function AskAIModal() {
               onClick={() => setIsOpen(false)}
               className={`absolute top-3.5 right-3.5 p-1 rounded-md transition-colors cursor-pointer ${
                 isLight
-                  ? "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
-                  : "text-[#71717a] hover:text-white hover:bg-white/5"
+                  ? "text-muted hover:bg-ink/[0.06] hover:text-ink"
+                  : "text-[#8b9384] hover:bg-white/5 hover:text-white"
               }`}
               aria-label="Close Ask AI popup"
             >
@@ -79,15 +79,15 @@ export default function AskAIModal() {
             {/* Header */}
             <div className="flex flex-col gap-1 pr-6 mb-4">
               <h4
-                className={`text-sm font-semibold tracking-tight ${
-                  isLight ? "text-slate-900" : "text-white"
+                className={`font-display text-[1.05rem] font-normal tracking-tight ${
+                  isLight ? "text-ink" : "text-white"
                 }`}
               >
                 ask an ai about me
               </h4>
               <p
                 className={`text-xs ${
-                  isLight ? "text-slate-500" : "text-[#8b92a5]"
+                  isLight ? "text-muted" : "text-[#8b92a5]"
                 }`}
               >
                 a fresh perspective, from your favorite assistant.
@@ -102,8 +102,8 @@ export default function AskAIModal() {
                 title="Ask ChatGPT"
                 className={`group flex flex-col items-center justify-center h-14 rounded-xl transition-all cursor-pointer shadow-xs ${
                   isLight
-                    ? "bg-slate-50 border border-slate-200 hover:border-[#10a37f] hover:bg-[#10a37f]/10"
-                    : "bg-[#181922] border border-[#252733] hover:border-[#10a37f] hover:bg-[#10a37f]/10"
+                    ? "bg-night border border-edge hover:border-[#10a37f] hover:bg-[#10a37f]/10"
+                    : "bg-white/[0.04] border border-white/10 hover:border-[#10a37f] hover:bg-[#10a37f]/10"
                 }`}
               >
                 <svg
@@ -122,8 +122,8 @@ export default function AskAIModal() {
                 title="Ask Claude"
                 className={`group flex flex-col items-center justify-center h-14 rounded-xl transition-all cursor-pointer shadow-xs ${
                   isLight
-                    ? "bg-slate-50 border border-slate-200 hover:border-[#D97757] hover:bg-[#D97757]/10"
-                    : "bg-[#181922] border border-[#252733] hover:border-[#D97757] hover:bg-[#D97757]/10"
+                    ? "bg-night border border-edge hover:border-[#D97757] hover:bg-[#D97757]/10"
+                    : "bg-white/[0.04] border border-white/10 hover:border-[#D97757] hover:bg-[#D97757]/10"
                 }`}
               >
                 <svg
@@ -142,8 +142,8 @@ export default function AskAIModal() {
                 title="Ask Perplexity"
                 className={`group flex flex-col items-center justify-center h-14 rounded-xl transition-all cursor-pointer shadow-xs ${
                   isLight
-                    ? "bg-slate-50 border border-slate-200 hover:border-[#20b2aa] hover:bg-[#20b2aa]/10"
-                    : "bg-[#181922] border border-[#252733] hover:border-[#20b2aa] hover:bg-[#20b2aa]/10"
+                    ? "bg-night border border-edge hover:border-[#20b2aa] hover:bg-[#20b2aa]/10"
+                    : "bg-white/[0.04] border border-white/10 hover:border-[#20b2aa] hover:bg-[#20b2aa]/10"
                 }`}
               >
                 <svg
@@ -162,8 +162,8 @@ export default function AskAIModal() {
                 title="Ask Grok"
                 className={`group flex flex-col items-center justify-center h-14 rounded-xl transition-all cursor-pointer shadow-xs ${
                   isLight
-                    ? "bg-slate-50 border border-slate-200 hover:border-slate-800 hover:bg-slate-900/5"
-                    : "bg-[#181922] border border-[#252733] hover:border-white/60 hover:bg-white/10"
+                    ? "bg-night border border-edge hover:border-ink hover:bg-ink/[0.05]"
+                    : "bg-white/[0.04] border border-white/10 hover:border-white/60 hover:bg-white/10"
                 }`}
               >
                 <svg
@@ -182,7 +182,7 @@ export default function AskAIModal() {
               onClick={handleCopy}
               className={`w-full flex items-center justify-center gap-1.5 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
                 isLight
-                  ? "text-slate-500 hover:text-slate-900"
+                  ? "text-muted hover:text-ink"
                   : "text-[#8b92a5] hover:text-white"
               }`}
             >
@@ -218,19 +218,17 @@ export default function AskAIModal() {
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.94 }}
-        className={`relative group p-2.5 rounded-full cursor-pointer focus:outline-none flex items-center justify-center transition-all ${
+        className={`group relative grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-all focus:outline-none ${
           isLight
-            ? "bg-white border border-slate-200 text-cyan-600 shadow-[0_4px_20px_rgba(15,23,42,0.1)] hover:border-cyan-500 hover:bg-slate-50"
-            : "bg-[#181922] border border-[#2b2d3d] text-cyan-400 hover:border-cyan-400/60 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+            ? "border border-edge bg-surface-solid text-brand shadow-[0_12px_30px_-18px_rgba(20,26,14,0.45)] hover:border-brand"
+            : "border border-white/15 bg-[#0e110a] text-[#9ccf9e] shadow-[0_12px_32px_-10px_rgba(0,0,0,0.85)] hover:border-[#9ccf9e]/60"
         }`}
         title={isOpen ? "Close Ask AI" : "Ask an AI about Vishwas"}
         aria-label="Toggle Ask AI modal"
       >
         <Sparkles
           size={18}
-          className={`group-hover:rotate-12 transition-transform ${
-            isLight ? "text-cyan-600" : "text-cyan-400"
-          }`}
+          className="text-current transition-transform group-hover:rotate-12"
         />
       </motion.button>
     </div>
